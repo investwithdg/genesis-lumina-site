@@ -46,17 +46,20 @@ const Engines = () => {
 
           <div className="grid md:grid-cols-2 gap-5">
             {[
-              { t: "Labs", d: "Team learns to see and diagnose engines across the eight families.", href: "/labs" },
-              { t: "Compass", d: "One engine gets built, optimized, or supercharged over four weeks.", href: "/compass" },
-              { t: "Ignite", d: "Multiple engines developed and governed over months — driven by the Engine Tree.", href: "/ignite" },
-              { t: "S³", d: "The full network re-engineered for scale, sale, or succession.", href: "/s3" },
+              { t: "Labs", p: "$7,500 – $15,000", d: "Interactive team workshop. Your leaders learn to see, diagnose, and govern engines across all eight families.", href: "/labs" },
+              { t: "Compass", p: "Starting at $35,000", d: "The 4-week sprint. One critical business engine architected, installed, and transferred to your team.", href: "/compass" },
+              { t: "Ignite", p: "$3,500 – $25,000 / mo", d: "Your dedicated Systems Architecture Partner. Monthly technical specifications and executive governance.", href: "/ignite" },
+              { t: "S³", p: "$150,000 – $500,000", d: "The full network transformation. Re-engineering all 8 engine families for scale, sale, or succession.", href: "/s3" },
             ].map((x) => (
-              <Link key={x.t} to={x.href} className="block p-5 rounded-xl border border-foreground/10 bg-white hover:border-foreground/30 transition-colors">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="font-medium">{x.t}</span>
-                  <ArrowRight className="w-4 h-4 text-foreground/40" />
+              <Link key={x.t} to={x.href} className="block p-5 rounded-xl border border-foreground/10 bg-white hover:border-foreground/30 hover:shadow-sm transition-all group">
+                <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-medium text-foreground text-base group-hover:text-ember transition-colors">{x.t}</span>
+                    <span className="text-xs font-mono text-foreground/50">{x.p}</span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-foreground/30 group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
                 </div>
-                <p className="text-sm text-foreground/60">{x.d}</p>
+                <p className="text-xs text-foreground/65 leading-relaxed">{x.d}</p>
               </Link>
             ))}
           </div>

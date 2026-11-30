@@ -160,7 +160,7 @@ export const ENGINE_FAMILIES_DATA: Record<string, EngineFamilyData> = {
       description:
         "We engineer, build, deploy, and hand off an autonomous Speed-to-Lead or Opportunity Discovery Engine tailored to your ICP.",
       href: "/compass",
-      cta: "Explore Lumina Compass ($15K – $25K)",
+      cta: "Explore Lumina Compass (Starting at $35,000)",
     },
   },
 
@@ -268,7 +268,7 @@ export const ENGINE_FAMILIES_DATA: Record<string, EngineFamilyData> = {
       description:
         "We architect, build, and deploy a webhook-native operations engine directly inside your business, then transfer complete ownership to your team.",
       href: "/compass",
-      cta: "Explore Lumina Compass ($15K – $25K)",
+      cta: "Explore Lumina Compass (Starting at $35,000)",
     },
   },
 
@@ -778,7 +778,7 @@ export const ENGINE_FAMILIES_DATA: Record<string, EngineFamilyData> = {
       description:
         "We productize your core service into an automated, modular engine that delivers repeatable value without custom consulting drag.",
       href: "/compass",
-      cta: "Explore Lumina Compass ($15K – $25K)",
+      cta: "Explore Lumina Compass (Starting at $35,000)",
     },
   },
 

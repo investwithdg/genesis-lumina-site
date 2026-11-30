@@ -188,38 +188,27 @@ const StrategySession = () => {
             45 minutes · No fee · Reserved exclusively for verified operating businesses
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-xl mx-auto">
+          <div className="flex flex-col items-center justify-center gap-4 max-w-xl mx-auto">
             <Button
               size="lg"
               onClick={scrollToWidget}
               className="text-base md:text-lg px-8 py-6 h-auto bg-white !text-black hover:bg-white/90 gap-2 font-medium w-full sm:w-auto"
             >
-              Book 45-Min Session (Live with Donovan)
+              Qualify for 45-Min Session (Live with Donovan)
               <ArrowRight className="w-5 h-5" />
             </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="text-base md:text-lg px-8 py-6 h-auto border-white/30 text-white bg-transparent hover:bg-white/10 gap-2 w-full sm:w-auto"
-            >
-              <a href={AUDIT_PURCHASE_URL} target="_blank" rel="noopener noreferrer">
-                Skip Call · Take 50-Q Audit ($297)
-                <ExternalLink className="w-4 h-4 ml-1" />
+            <p className="text-xs text-white/60">
+              Prefer an asynchronous self-serve evaluation?{" "}
+              <a
+                href={AUDIT_PURCHASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-300 hover:text-white underline underline-offset-4 font-mono inline-flex items-center gap-1"
+              >
+                Take the 50-Question Engine Audit ($297)
+                <ExternalLink className="w-3 h-3" />
               </a>
-            </Button>
-          </div>
-
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-white/60">
-            <span className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-emerald-400" />
-              Live Strategy Session: 45 min · Free · Qualification-gated
-            </span>
-            <span className="hidden sm:inline text-white/30">•</span>
-            <span className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              Self-Serve Audit: 50 Questions · $297 · Instant automated scoring
-            </span>
+            </p>
           </div>
         </div>
       </SectionDark>
@@ -227,27 +216,6 @@ const StrategySession = () => {
       {/* INTERACTIVE PREQUALIFICATION GATE */}
       <section id="diagnostic-intake" className="px-6 md:px-8 py-20 bg-neutral-50 border-y border-foreground/10">
         <div className="max-w-3xl mx-auto">
-          {/* Asynchronous No-Call Banner */}
-          <div className="mb-8 p-5 rounded-2xl bg-white border border-foreground/15 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700 label-mono mb-1">
-                <Sparkles className="w-4 h-4 text-amber-500" />
-                Asynchronous Self-Serve Option
-              </div>
-              <p className="text-sm font-medium text-foreground">
-                Don't want to get on a phone call? Run the diagnostic directly.
-              </p>
-              <p className="text-xs text-foreground/60 mt-0.5 max-w-lg">
-                The 50-Question S³ Readiness Assessment delivers the exact same 5-dimension scorecard on your own time with instant automated scoring.
-              </p>
-            </div>
-            <Button asChild size="sm" className="whitespace-nowrap bg-foreground text-white hover:bg-foreground/90 shrink-0">
-              <a href={AUDIT_PURCHASE_URL} target="_blank" rel="noopener noreferrer">
-                Launch Audit ($297) →
-              </a>
-            </Button>
-          </div>
-
           <div className="text-center mb-10">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-emerald-700 label-mono mb-2">
               <ShieldCheck className="w-4 h-4 text-emerald-600" /> PRE-SESSION QUALIFICATION
@@ -271,21 +239,9 @@ const StrategySession = () => {
                 <h3 className="text-xl md:text-2xl font-light mb-2 text-foreground">
                   What is your business's current annual revenue or operating scale?
                 </h3>
-                <p className="text-sm text-foreground/60 mb-4">
+                <p className="text-sm text-foreground/60 mb-6">
                   Select your current run-rate to ensure appropriate diagnostic modeling.
                 </p>
-
-                <div className="p-3 mb-5 rounded-lg bg-neutral-100/70 border border-foreground/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                  <span className="text-foreground/70">Prefer immediate automated scoring without waiting on a calendar call?</span>
-                  <a
-                    href={AUDIT_PURCHASE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-emerald-700 hover:text-emerald-800 underline underline-offset-4 flex items-center gap-1 whitespace-nowrap"
-                  >
-                    Take 50-Question Self-Serve Audit ($297) →
-                  </a>
-                </div>
 
                 <div className="space-y-3">
                   {[
@@ -638,33 +594,15 @@ const StrategySession = () => {
                   </Button>
                 </div>
 
-                <div className="p-4 rounded-xl bg-neutral-100 border border-foreground/10 max-w-md mx-auto text-left mb-6">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-foreground mb-1 label-mono">
-                    Solopreneur or Operator Ready for Diagnostic?
-                  </div>
-                  <p className="text-xs text-foreground/70 mb-3 leading-relaxed">
-                    If you are an active solopreneur or boutique practice seeking our <strong>$2,500 Diagnostic Assessment</strong> to systematically untangle your delivery, you can proceed directly to scheduling:
-                  </p>
+                <div className="pt-2">
                   <button
                     type="button"
-                    onClick={() => {
-                      setRevenue("Solopreneur / Ready for $2,500 Diagnostic");
-                      setStep("bottleneck");
-                      scrollToWidget();
-                    }}
-                    className="text-xs font-medium text-emerald-700 hover:text-emerald-800 underline underline-offset-4 flex items-center gap-1"
+                    onClick={handleReset}
+                    className="text-xs text-foreground/50 hover:text-foreground underline underline-offset-4"
                   >
-                    Proceed with Diagnostic Intake →
+                    Made a mistake? Adjust your prequalification answers
                   </button>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="text-xs text-foreground/50 hover:text-foreground underline underline-offset-4"
-                >
-                  Adjust prequalification answers
-                </button>
               </div>
             )}
           </Card>
