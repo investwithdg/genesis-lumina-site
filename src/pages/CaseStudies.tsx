@@ -7,7 +7,7 @@ import SectionLight from "@/components/SectionLight";
 import Footer from "@/components/Footer";
 import NewsletterCTA from "@/components/NewsletterCTA";
 import ClientReviewsSection from "@/components/ClientReviewsSection";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen, ShieldCheck } from "lucide-react";
 
 const caseStudies = [
   {
@@ -60,6 +60,47 @@ const CaseStudies = () => {
       {/* Case Study Cards - LIGHT */}
       <SectionLight className="px-4 md:px-8 py-16 md:py-32">
         <div className="max-w-5xl mx-auto space-y-12">
+          {/* Verified Institutional Proof Card: Ivy Tech / INTAP */}
+          <Card className="overflow-hidden border-2 border-emerald-600/30 bg-emerald-50/25">
+            <div className="p-8 md:p-12">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/80 border border-emerald-300 text-xs font-mono text-emerald-900 mb-4 uppercase tracking-wider">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
+                Approved Institutional Vendor · $23,850+ Verified Commercial &amp; Institutional Total
+              </div>
+              <p className="text-sm font-medium text-foreground/60 mb-2">
+                Ivy Tech Community College / Indiana Technical Assistance Program (INTAP)
+              </p>
+              <h2 className="text-3xl md:text-4xl font-light mb-4 tracking-tight">
+                Institutional Business Performance Engineering.
+              </h2>
+              <p className="text-lg text-foreground/75 leading-relaxed mb-8 max-w-3xl">
+                Delivering a $15,000 institutional Business Performance Engineering engagement as an approved Indiana Technical Assistance Program (INTAP) vendor through Ivy Tech Community College — providing operational diagnostics, systems architecture, and team capability transfer alongside commercial deployments for Preferred Solutions Transport and Optimist Business Solutions ($23,850+ in verified commercial and institutional collections).
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+                <div className="text-center p-4 rounded-xl bg-white border border-foreground/10">
+                  <div className="text-2xl md:text-3xl font-light font-mono">$15,000</div>
+                  <div className="text-xs text-foreground/55 mt-1">Institutional INTAP Engagement</div>
+                </div>
+                <div className="text-center p-4 rounded-xl bg-white border border-foreground/10">
+                  <div className="text-2xl md:text-3xl font-light font-mono">Approved Vendor</div>
+                  <div className="text-xs text-foreground/55 mt-1">Ivy Tech / INTAP Program</div>
+                </div>
+                <div className="text-center p-4 rounded-xl bg-white border border-foreground/10">
+                  <div className="text-2xl md:text-3xl font-light font-mono text-emerald-700">$23,850+</div>
+                  <div className="text-xs text-foreground/55 mt-1">Verified Commercial &amp; Institutional Total</div>
+                </div>
+              </div>
+
+              <Button asChild variant="ghost" className="group p-0 h-auto font-medium">
+                <Link to="/strategy-session" className="flex items-center gap-2">
+                  Qualify for a Commercial or Institutional Diagnostic
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </Button>
+            </div>
+          </Card>
+
           {caseStudies.map((cs) => (
             <Card key={cs.slug} className="overflow-hidden border-2 hover:border-[hsl(var(--waypoint-integration))] transition-all">
               <div className="p-8 md:p-12">

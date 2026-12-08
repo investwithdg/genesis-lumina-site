@@ -29,6 +29,7 @@ import Optimist from "./pages/case-studies/Optimist";
 import PreEngagementIntake from "./pages/PreEngagementIntake";
 import PostEngagementReview from "./pages/PostEngagementReview";
 import Reviews from "./pages/Reviews";
+import ProposalApprove from "./pages/ProposalApprove";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -79,6 +80,9 @@ const App = () => (
           {/* Pre-engagement diagnostic intake */}
           <Route path="/intake" element={<PreEngagementIntake />} />
           <Route path="/pre-survey" element={<PreEngagementIntake />} />
+
+          {/* Client proposal UETA clickwrap approval & Stripe checkout redirect */}
+          <Route path="/approve/:token" element={<ProposalApprove />} />
 
           {/* Post-engagement review & referral collector */}
           <Route path="/review" element={<PostEngagementReview />} />

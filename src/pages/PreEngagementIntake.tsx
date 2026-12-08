@@ -24,6 +24,7 @@ import {
 
 const NOTIFICATION_EMAIL = "info@wearegenesislumina.com";
 const STORAGE_KEY = "gl_pre_intake_v1";
+const ROE_API_BASE = import.meta.env.VITE_ROE_API_BASE || "https://donovan-os.vercel.app";
 
 const PARTICIPANT_ROLES = [
   {
@@ -207,17 +208,32 @@ export default function PreEngagementIntake() {
 
     setSubmitting(true);
 
+    const submittedAt = new Date().toISOString();
+    const trimmedOrg = orgName.trim();
+    const trimmedParticipant = participantName.trim();
+    const trimmedTitle = participantTitle.trim() || "Team Member";
+    const trimmedEmail = workEmail.trim();
+    const toolStackJoined = [...selectedTools, ...(customTools ? [customTools.trim()] : [])].join("; ");
+    const averageBaselineScore = (
+      (reliability + efficiency + measurability + transferability + adaptability) /
+      5
+    ).toFixed(1);
+    const bottleneckLabel =
+      BOTTLENECK_OPTIONS.find((item) => item.key === bottleneck)?.title || bottleneck;
+    const aiStatusLabel =
+      AI_STATUS_OPTIONS.find((item) => item.key === aiStatus)?.title || aiStatus;
+
     const payload = {
       formType: "Pre-Engagement Operational Baseline & Cohort Intake",
-      client_name: orgName.trim(),
-      participant_name: participantName.trim(),
-      participant_title: participantTitle.trim() || "Team Member",
+      client_name: trimmedOrg,
+      participant_name: trimmedParticipant,
+      participant_title: trimmedTitle,
       participant_role: participantRole,
-      work_email: workEmail.trim(),
+      work_email: trimmedEmail,
       operating_model: operatingModel || "Not specified",
       team_size: teamSize || "Not specified",
       primary_bottleneck: bottleneck,
-      tool_stack: [...selectedTools, ...(customTools ? [customTools.trim()] : [])].join("; "),
+      tool_stack: toolStackJoined,
       ai_adoption_status: aiStatus,
       baseline_scorecard: {
         reliability,
@@ -226,28 +242,51 @@ export default function PreEngagementIntake() {
         transferability,
         adaptability,
       },
-      average_baseline_score: (
-        (reliability + efficiency + measurability + transferability + adaptability) /
-        5
-      ).toFixed(1),
+      average_baseline_score: averageBaselineScore,
       personal_drag_hours: dragHours,
       win_definition: winDefinition.trim(),
-      submitted_at: new Date().toISOString(),
+      submitted_at: submittedAt,
     };
 
-    // 1. Send email notification via FormSubmit
-    try {
-      await fetch(`https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`, {
+    const roeNotes = [
+      `Bottleneck: ${bottleneckLabel}`,
+      `AI Status: ${aiStatusLabel}`,
+      `Baseline Scorecard: R=${reliability} E=${efficiency} M=${measurability} T=${transferability} A=${adaptability} (Avg ${averageBaselineScore}/5)`,
+      `Weekly Drag: ${dragHours} hrs/wk`,
+      ...(toolStackJoined ? [`Tools: ${toolStackJoined}`] : []),
+      `Win Definition: ${winDefinition.trim()}`,
+    ].join(" | ");
+
+    const roePayload = {
+      kind: "pre_engagement_intake" as const,
+      companyName: trimmedOrg,
+      fullName: trimmedParticipant,
+      workEmail: trimmedEmail,
+      leadershipRole: `${trimmedTitle} (${participantRole})`,
+      constrainingEngine: bottleneckLabel,
+      revenueScale: [operatingModel, teamSize ? `Team ${teamSize}` : ""].filter(Boolean).join(" · "),
+      notes: roeNotes,
+    };
+
+    // 1. Dispatch in parallel to FormSubmit + Quadrant ROE Supabase intake endpoint
+    await Promise.allSettled([
+      fetch(`https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify(payload),
-      });
-    } catch (err) {
-      console.warn("FormSubmit notice", err);
-    }
+      }),
+      fetch(`${ROE_API_BASE}/api/gl/intake`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(roePayload),
+      }),
+    ]);
 
     // 2. Cache locally
     try {

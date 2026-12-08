@@ -29,6 +29,7 @@ const CALENDAR_BOOKING_URL = "https://calendar.app.google/wPxj3Ct5uukBsjuc6";
 const NOTIFICATION_EMAIL = "info@wearegenesislumina.com";
 const QUALIFIED_STORAGE_KEY = "gl_strategy_session_qualified_v1";
 const AUDIT_PURCHASE_URL = "https://buy.stripe.com/7sY4gzdtS3GygdX3kH1Fe0a";
+const ROE_API_BASE = import.meta.env.VITE_ROE_API_BASE || "https://donovan-os.vercel.app";
 
 type Step = "scale" | "bottleneck" | "role" | "commitment" | "details" | "result-qualified" | "result-disqualified";
 
@@ -115,29 +116,57 @@ const StrategySession = () => {
     setSubmitting(true);
     setSubmitError("");
 
+    const submittedAt = new Date().toISOString();
+    const trimmedCompany = companyName.trim();
+    const trimmedName = fullName.trim();
+    const trimmedEmail = workEmail.trim();
+    const trimmedWebsite = websiteUrl.trim();
+
     const payload = {
-      _subject: `[Strategy Session] Pre-Qualified Lead: ${companyName} (${revenue})`,
-      fullName,
-      workEmail,
-      companyName,
-      websiteUrl: websiteUrl.trim() || "Not provided",
+      _subject: `[Strategy Session] Pre-Qualified Lead: ${trimmedCompany} (${revenue})`,
+      fullName: trimmedName,
+      workEmail: trimmedEmail,
+      companyName: trimmedCompany,
+      websiteUrl: trimmedWebsite || "Not provided",
       revenueScale: revenue,
       constrainingEngine: bottleneck,
       leadershipRole: role,
       doctrineCommitment: commitment,
-      submittedAt: new Date().toISOString(),
+      submittedAt,
+    };
+
+    const roePayload = {
+      kind: "strategy_session" as const,
+      companyName: trimmedCompany,
+      fullName: trimmedName,
+      workEmail: trimmedEmail,
+      websiteUrl: trimmedWebsite,
+      revenueScale: revenue,
+      constrainingEngine: bottleneck,
+      leadershipRole: role,
+      doctrineCommitment: commitment,
     };
 
     try {
-      // Dispatches lead brief to info@wearegenesislumina.com via formsubmit JSON endpoint
-      await fetch(`https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+      // Dispatches lead brief in parallel to FormSubmit + Quadrant ROE Supabase intake endpoint
+      await Promise.allSettled([
+        fetch(`https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        }),
+        fetch(`${ROE_API_BASE}/api/gl/intake`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(roePayload),
+        }),
+      ]);
 
       localStorage.setItem(QUALIFIED_STORAGE_KEY, "true");
     } catch (err) {
@@ -224,7 +253,7 @@ const StrategySession = () => {
               Verify Your <span className="font-medium">Diagnostic Fit</span>
             </h2>
             <p className="text-sm md:text-base text-foreground/60 max-w-xl mx-auto mt-2">
-              Strategy Sessions are conducted directly by Donovan Green. Complete this 60-second diagnostic check to unlock the calendar schedule.
+              Strategy Sessions are conducted directly by Donovan Green. Complete this 60-second diagnostic check to access the calendar schedule.
             </p>
           </div>
 
@@ -492,7 +521,7 @@ const StrategySession = () => {
                   disabled={submitting}
                   className="w-full py-6 text-base bg-foreground text-white hover:bg-foreground/90 gap-2"
                 >
-                  {submitting ? "Verifying and Unlocking..." : "Submit and Unlock Google Calendar →"}
+                  {submitting ? "Verifying Diagnostic Profile..." : "Submit and Access Google Calendar →"}
                 </Button>
 
                 <div className="mt-6 pt-4 border-t border-foreground/10 flex justify-start">
@@ -503,14 +532,14 @@ const StrategySession = () => {
               </form>
             )}
 
-            {/* OUTCOME A: QUALIFIED · CALENDAR UNLOCKED */}
+            {/* OUTCOME A: QUALIFIED · CALENDAR ACCESS CONFIRMED */}
             {step === "result-qualified" && (
               <div className="text-center py-4">
                 <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-5 border border-emerald-300">
                   <ShieldCheck className="w-8 h-8" />
                 </div>
                 <span className="inline-block text-xs uppercase tracking-widest font-semibold text-emerald-700 label-mono mb-2">
-                  PROFILE APPROVED · DIAGNOSTIC UNLOCKED
+                  PROFILE APPROVED · DIAGNOSTIC ACCESS CONFIRMED
                 </span>
                 <h3 className="text-2xl md:text-3xl font-medium text-foreground mb-3">
                   You're Pre-Qualified for a Diagnostic
@@ -606,6 +635,60 @@ const StrategySession = () => {
               </div>
             )}
           </Card>
+        </div>
+      </section>
+
+      {/* Institutional & Commercial Proof Ledger */}
+      <section className="px-6 md:px-8 py-14 bg-white border-b border-foreground/10">
+        <div className="max-w-5xl mx-auto">
+          <div className="p-6 md:p-8 rounded-2xl border border-foreground/15 bg-neutral-50/70">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-foreground/10">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-widest text-emerald-800 mb-1.5">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                  INSTITUTIONAL &amp; COMMERCIAL PROOF
+                </span>
+                <h2 className="text-xl md:text-2xl font-light text-foreground">
+                   Ivy Tech Community College / <span className="font-medium">Indiana Technical Assistance Program (INTAP)</span>
+                </h2>
+              </div>
+              <Link
+                to="/case-studies"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-foreground hover:text-emerald-700 underline underline-offset-4 shrink-0"
+              >
+                Review Proof Ledger
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <p className="text-sm text-foreground/75 leading-relaxed mt-5 mb-6 max-w-4xl">
+              Genesis Lumina delivered a <strong>$15,000 institutional Business Performance Engineering engagement</strong> as an approved vendor for{" "}
+              <strong>Ivy Tech Community College / Indiana Technical Assistance Program (INTAP)</strong>, anchoring{" "}
+              <strong>$23,850+ in verified commercial and institutional collections</strong> alongside live production deployments for{" "}
+              <strong>Preferred Solutions Transport</strong> and <strong>Optimist Business Solutions</strong>.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="p-4 rounded-xl bg-white border border-foreground/10">
+                <div className="text-2xl font-light font-mono text-foreground">$15,000</div>
+                <div className="text-xs font-mono text-foreground/55 uppercase mt-1">
+                  Ivy Tech / INTAP Vendor Engagement
+                </div>
+              </div>
+              <div className="p-4 rounded-xl bg-white border border-foreground/10">
+                <div className="text-2xl font-light font-mono text-emerald-700">$23,850+</div>
+                <div className="text-xs font-mono text-foreground/55 uppercase mt-1">
+                  Verified Commercial &amp; Institutional Total
+                </div>
+              </div>
+              <div className="p-4 rounded-xl bg-white border border-foreground/10">
+                <div className="text-2xl font-light font-mono text-foreground">PST &amp; Optimist</div>
+                <div className="text-xs font-mono text-foreground/55 uppercase mt-1">
+                  7-Stage Pipeline · 51% Steps Eliminated
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

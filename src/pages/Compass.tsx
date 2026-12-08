@@ -5,7 +5,7 @@ import SectionDark from "@/components/SectionDark";
 import SectionLight from "@/components/SectionLight";
 import Footer from "@/components/Footer";
 import MobileStickyBar from "@/components/MobileStickyBar";
-import { ArrowRight, Hammer, SlidersHorizontal, Zap, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Hammer, SlidersHorizontal, Zap, CheckCircle2, ShieldCheck } from "lucide-react";
 
 const modes = [
   { icon: Hammer, name: "Build", tag: "You don't have the engine.", desc: "We architect and install the engine from scratch — repeatable, measurable, transferable, and producing outcome from day one." },
@@ -101,6 +101,65 @@ const Compass = () => {
           </div>
         </div>
       </SectionDark>
+
+      <SectionLight className="px-8 py-24">
+        <div className="max-w-5xl mx-auto">
+          <span className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-indigo-700 mb-3">
+            <ShieldCheck className="w-4 h-4 text-indigo-600" />
+            INSTITUTIONAL &amp; COMMERCIAL CREDENTIALS
+          </span>
+          <h2 className="text-3xl md:text-4xl font-light mb-4">
+            Proven across commercial operations and <span className="font-medium">institutional technical assistance.</span>
+          </h2>
+          <p className="text-lg text-foreground/65 mb-10 max-w-3xl leading-relaxed">
+            Genesis Lumina executes Business Performance Engineering across private operating companies and institutional programs — anchored by a{" "}
+            <strong>$15,000 institutional engagement</strong> delivered as an approved vendor for{" "}
+            <strong>Ivy Tech Community College / Indiana Technical Assistance Program (INTAP)</strong>, alongside{" "}
+            <strong>$23,850+ in verified commercial and institutional collections</strong>.
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-5">
+            <div className="p-6 rounded-xl border border-indigo-200 bg-indigo-50/50">
+              <div className="text-xs font-mono uppercase tracking-wider text-indigo-800 mb-2">
+                APPROVED INTAP VENDOR
+              </div>
+              <div className="text-2xl font-light font-mono text-foreground mb-1">$15,000</div>
+              <div className="font-medium text-sm text-foreground mb-2">
+                Ivy Tech Community College / INTAP
+              </div>
+              <p className="text-xs text-foreground/70 leading-relaxed">
+                Institutional Business Performance Engineering engagement delivered as an approved Indiana Technical Assistance Program (INTAP) vendor.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-xl border border-foreground/10 bg-white">
+              <div className="text-xs font-mono uppercase tracking-wider text-foreground/50 mb-2">
+                COMMERCIAL DEPLOYMENTS
+              </div>
+              <div className="text-2xl font-light font-mono text-foreground mb-1">PST &amp; Optimist</div>
+              <div className="font-medium text-sm text-foreground mb-2">
+                Live Production Engine Installations
+              </div>
+              <p className="text-xs text-foreground/70 leading-relaxed">
+                7-stage webhook-native logistics pipeline at Preferred Solutions Transport and AI-routed intake compressing cycle time from 2 weeks to 1 day (51% steps eliminated) at Optimist Business Solutions.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-xl border border-foreground/10 bg-white">
+              <div className="text-xs font-mono uppercase tracking-wider text-emerald-700 mb-2">
+                VERIFIED TRACK RECORD
+              </div>
+              <div className="text-2xl font-light font-mono text-emerald-700 mb-1">$23,850+</div>
+              <div className="font-medium text-sm text-foreground mb-2">
+                Commercial &amp; Institutional Collections
+              </div>
+              <p className="text-xs text-foreground/70 leading-relaxed">
+                Verified commercial and institutional collections across completed diagnostics, operational builds, and technical assistance engagements with 100% ownership transfer.
+              </p>
+            </div>
+          </div>
+        </div>
+      </SectionLight>
 
       <SectionDark className="px-8 py-24" motif="schematic">
         <div className="max-w-3xl mx-auto text-center relative z-10">
