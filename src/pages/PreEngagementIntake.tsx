@@ -7,6 +7,7 @@ import Navigation from "@/components/Navigation";
 import SectionDark from "@/components/SectionDark";
 import Footer from "@/components/Footer";
 import MobileStickyBar from "@/components/MobileStickyBar";
+import { submitForm, SAVE_FAILED_MESSAGE } from "@/lib/submitForm";
 import {
   ArrowRight,
   CheckCircle2,
@@ -22,9 +23,7 @@ import {
   Cpu,
 } from "lucide-react";
 
-const NOTIFICATION_EMAIL = "info@wearegenesislumina.com";
 const STORAGE_KEY = "gl_pre_intake_v1";
-const ROE_API_BASE = import.meta.env.VITE_ROE_API_BASE || "https://donovan-os.vercel.app";
 
 const PARTICIPANT_ROLES = [
   {
@@ -268,25 +267,15 @@ export default function PreEngagementIntake() {
       notes: roeNotes,
     };
 
-    // 1. Dispatch in parallel to FormSubmit + Quadrant ROE Supabase intake endpoint
-    await Promise.allSettled([
-      fetch(`https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      }),
-      fetch(`${ROE_API_BASE}/api/gl/intake`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(roePayload),
-      }),
-    ]);
+    // 1. Save to the database; only a confirmed save counts as submitted
+    try {
+      await submitForm(roePayload, payload);
+    } catch (err) {
+      console.warn("Intake not saved", err);
+      setSubmitting(false);
+      setErrorMsg(SAVE_FAILED_MESSAGE);
+      return;
+    }
 
     // 2. Cache locally
     try {
@@ -826,6 +815,11 @@ export default function PreEngagementIntake() {
 
               {/* Submit CTA */}
               <div className="pt-4">
+                {errorMsg && (
+                  <p role="alert" className="mb-3 p-3 rounded-md border border-red-200 bg-red-50 text-sm text-red-700">
+                    {errorMsg}
+                  </p>
+                )}
                 <Button
                   type="submit"
                   size="lg"

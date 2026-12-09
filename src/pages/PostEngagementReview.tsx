@@ -7,6 +7,7 @@ import Navigation from "@/components/Navigation";
 import SectionDark from "@/components/SectionDark";
 import Footer from "@/components/Footer";
 import MobileStickyBar from "@/components/MobileStickyBar";
+import { submitForm, SAVE_FAILED_MESSAGE } from "@/lib/submitForm";
 import { saveSubmittedReview, ClientReview } from "@/data/reviews";
 import {
   Star,
@@ -21,7 +22,6 @@ import {
   AlertCircle,
 } from "lucide-react";
 
-const NOTIFICATION_EMAIL = "info@wearegenesislumina.com";
 
 const PARTICIPANT_ROLES = [
   {
@@ -155,9 +155,6 @@ export default function PostEngagementReview() {
       date: new Date().toISOString().split("T")[0],
     };
 
-    // 1. Save locally so it pops up live on site immediately
-    saveSubmittedReview(newReview);
-
     const payload = {
       formType: "Post-Engagement Review, Impact Audit & Referral",
       participant_name: participantName.trim(),
@@ -205,19 +202,25 @@ export default function PostEngagementReview() {
       submitted_at: new Date().toISOString(),
     };
 
-    // 2. Transmit email notification to Donovan
     try {
-      await fetch(`https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
+      await submitForm(
+        {
+          kind: "post_engagement_review",
+          companyName: companyName.trim(),
+          fullName: participantName.trim(),
+          workEmail: workEmail.trim(),
+          leadershipRole: participantRole,
         },
-        body: JSON.stringify(payload),
-      });
+        payload
+      );
     } catch (err) {
-      console.warn("FormSubmit notice", err);
+      console.warn("Review not saved", err);
+      setSubmitting(false);
+      setErrorMsg(SAVE_FAILED_MESSAGE);
+      return;
     }
+
+    saveSubmittedReview(newReview);
 
     setSubmitting(false);
     setCompleted(true);
@@ -743,6 +746,11 @@ export default function PostEngagementReview() {
 
               {/* Submit CTA */}
               <div className="pt-4">
+                {errorMsg && (
+                  <p role="alert" className="mb-3 p-3 rounded-md border border-red-200 bg-red-50 text-sm text-red-700">
+                    {errorMsg}
+                  </p>
+                )}
                 <Button
                   type="submit"
                   size="lg"
