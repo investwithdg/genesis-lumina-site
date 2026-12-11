@@ -8,7 +8,6 @@ import SectionDark from "@/components/SectionDark";
 import Footer from "@/components/Footer";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import { submitForm, SAVE_FAILED_MESSAGE } from "@/lib/submitForm";
-import { saveSubmittedReview, ClientReview } from "@/data/reviews";
 import {
   Star,
   CheckCircle2,
@@ -59,7 +58,7 @@ export default function PostEngagementReview() {
   // Participant & Organization Details
   const [participantName, setParticipantName] = useState("");
   const [participantTitle, setParticipantTitle] = useState("");
-  const [participantRole, setParticipantRole] = useState("Operations Lead");
+  const [participantRole, setParticipantRole] = useState("");
   const [companyName, setCompanyName] = useState("");
   const [workEmail, setWorkEmail] = useState("");
   const [operatingModel, setOperatingModel] = useState("");
@@ -71,17 +70,17 @@ export default function PostEngagementReview() {
   const [engineTransformed, setEngineTransformed] = useState("");
 
   // 5-Dimension Post-Engagement Scorecard
-  const [reliability, setReliability] = useState<number>(5);
-  const [efficiency, setEfficiency] = useState<number>(5);
-  const [measurability, setMeasurability] = useState<number>(5);
-  const [transferability, setTransferability] = useState<number>(5);
-  const [adaptability, setAdaptability] = useState<number>(5);
+  const [reliability, setReliability] = useState<number>(0);
+  const [efficiency, setEfficiency] = useState<number>(0);
+  const [measurability, setMeasurability] = useState<number>(0);
+  const [transferability, setTransferability] = useState<number>(0);
+  const [adaptability, setAdaptability] = useState<number>(0);
 
   // Review & Testimonial
-  const [rating, setRating] = useState<number>(5);
+  const [rating, setRating] = useState<number>(0);
   const [headline, setHeadline] = useState("");
   const [testimonial, setTestimonial] = useState("");
-  const [attributionPermission, setAttributionPermission] = useState<"full" | "title_only" | "anonymous">("full");
+  const [attributionPermission, setAttributionPermission] = useState<"" | "full" | "title_only" | "anonymous">("");
 
   // Referrals
   const [referral1Name, setReferral1Name] = useState("");
@@ -94,7 +93,7 @@ export default function PostEngagementReview() {
   const [referral2Email, setReferral2Email] = useState("");
   const [referral2Note, setReferral2Note] = useState("");
 
-  const [canMentionReferrer, setCanMentionReferrer] = useState(true);
+  const [canMentionReferrer, setCanMentionReferrer] = useState(false);
 
   // Status
   const [submitting, setSubmitting] = useState(false);
@@ -109,51 +108,21 @@ export default function PostEngagementReview() {
       setErrorMsg("Please provide your name, company name, and work email.");
       return;
     }
+    if (!participantRole) {
+      setErrorMsg("Please choose your role.");
+      return;
+    }
     if (!headline.trim() || !testimonial.trim()) {
       setErrorMsg("Please provide a headline and testimonial summarizing the results.");
       return;
     }
 
-    setSubmitting(true);
-
-    const reviewId = `rev-${Date.now()}`;
-    let displayName = participantName.trim();
-    let displayTitle = participantTitle.trim() || participantRole;
-    let displayCompany = companyName.trim();
-
-    if (attributionPermission === "title_only") {
-      displayName = `${participantRole} / Team Member`;
-    } else if (attributionPermission === "anonymous") {
-      displayName = "Team Participant";
-      displayTitle = participantRole;
-      displayCompany = operatingModel ? `${operatingModel} Organization` : "Mid-Market Enterprise";
+    if (!attributionPermission) {
+      setErrorMsg("Please choose how we may use your name.");
+      return;
     }
 
-    const newReview: ClientReview = {
-      id: reviewId,
-      clientName: displayName,
-      clientTitle: displayTitle,
-      participantRole,
-      companyName: displayCompany,
-      operatingModel: operatingModel.trim() || "Operations",
-      rating,
-      headline: headline.trim(),
-      testimonial: testimonial.trim(),
-      metrics: {
-        hoursSavedPerWeek: hoursSavedPerWeek.trim() || undefined,
-        roiGenerated: roiGenerated.trim() || undefined,
-        engineTransformed: engineTransformed.trim() || undefined,
-      },
-      dimensionGains: {
-        reliability,
-        efficiency,
-        measurability,
-        transferability,
-        adaptability,
-      },
-      featured: true,
-      date: new Date().toISOString().split("T")[0],
-    };
+    setSubmitting(true);
 
     const payload = {
       formType: "Post-Engagement Review, Impact Audit & Referral",
@@ -164,7 +133,7 @@ export default function PostEngagementReview() {
       work_email: workEmail.trim(),
       operating_model: operatingModel.trim(),
       engagement_type: engagementType || "Not specified",
-      rating: `${rating} of 5 Stars`,
+      rating: rating ? `${rating} of 5 Stars` : "Not rated",
       headline: headline.trim(),
       testimonial: testimonial.trim(),
       attribution_mode: attributionPermission,
@@ -174,11 +143,11 @@ export default function PostEngagementReview() {
         engineTransformed: engineTransformed.trim(),
       },
       post_scorecard: {
-        reliability,
-        efficiency,
-        measurability,
-        transferability,
-        adaptability,
+        reliability: reliability || null,
+        efficiency: efficiency || null,
+        measurability: measurability || null,
+        transferability: transferability || null,
+        adaptability: adaptability || null,
       },
       executive_referrals: {
         canMentionReferrer: canMentionReferrer ? "Yes" : "No",
@@ -220,7 +189,6 @@ export default function PostEngagementReview() {
       return;
     }
 
-    saveSubmittedReview(newReview);
 
     setSubmitting(false);
     setCompleted(true);
@@ -276,20 +244,13 @@ export default function PostEngagementReview() {
                 Thank You, {participantName}
               </h2>
               <p className="text-foreground/70 max-w-xl mx-auto mb-8 leading-relaxed">
-                Your feedback from the <strong>{participantRole}</strong> seat at <strong>{companyName}</strong> has been recorded.
-                Your verified testimonial and metrics are now live on Genesis Lumina!
+                Thank you, your review was received.
                 {referral1Name && (
                   <> We will also reach out with utmost discretion to the colleagues you recommended.</>
                 )}
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Button asChild size="lg" className="bg-foreground text-white hover:bg-foreground/90 gap-2">
-                  <Link to="/reviews">
-                    View Live Client Reviews
-                    <ArrowRight className="w-4 h-4 text-ember" />
-                  </Link>
-                </Button>
                 <Button asChild variant="outline" size="lg">
                   <Link to="/case-studies">Explore Case Studies</Link>
                 </Button>
@@ -572,7 +533,7 @@ export default function PostEngagementReview() {
                         </button>
                       ))}
                       <span className="text-xs font-mono text-foreground/60 ml-2">
-                        {rating === 5 ? "Exceptional (5/5)" : `${rating} of 5 Stars`}
+                        {rating === 0 ? "Not rated" : rating === 5 ? "Exceptional (5/5)" : `${rating} of 5 Stars`}
                       </span>
                     </div>
                   </div>
@@ -631,7 +592,7 @@ export default function PostEngagementReview() {
                           className="text-foreground focus:ring-foreground"
                         />
                         <span>
-                          <strong>Title &amp; Organization Only:</strong> Feature my role and organization (e.g. &ldquo;{participantRole}, {companyName || "Organization"}&rdquo;).
+                          <strong>Title &amp; Organization Only:</strong> Feature my role and organization (e.g. &ldquo;{participantRole || "Your role"}, {companyName || "Organization"}&rdquo;).
                         </span>
                       </label>
                       <label className="flex items-center gap-3 text-xs text-foreground cursor-pointer">
@@ -643,7 +604,7 @@ export default function PostEngagementReview() {
                           className="text-foreground focus:ring-foreground"
                         />
                         <span>
-                          <strong>Sanitized / Anonymous:</strong> Feature role and industry only (e.g. &ldquo;{participantRole}, {operatingModel || "Operations"}&rdquo;).
+                          <strong>Sanitized / Anonymous:</strong> Feature role and industry only (e.g. &ldquo;{participantRole || "Your role"}, {operatingModel || "Operations"}&rdquo;).
                         </span>
                       </label>
                     </div>
