@@ -65,6 +65,12 @@ const DIMENSIONS = [
   { key: "adaptability", label: "Adaptability", ask: "Could your team change a step or add a tool without confusion?" },
 ] as const;
 
+const LOCKED: Option[] = [
+  { key: "yes", label: "Yes, we are doing it" },
+  { key: "partly", label: "Partly" },
+  { key: "no", label: "Not yet" },
+];
+
 const labelOf = (options: Option[], key: string) => options.find((o) => o.key === key)?.label ?? key;
 
 const choice = (selected: boolean) =>
@@ -99,6 +105,9 @@ function Pick({ options, value, onChange }: { options: Option[]; value: string; 
 export default function PreEngagementIntake() {
   // A client link can carry the organization name, e.g. /intake?org=CAFE
   const [orgName, setOrgName] = useState(() => new URLSearchParams(window.location.search).get("org") ?? "");
+  // The follow-up link adds &round=after. Same questions, so the two rounds can be compared.
+  const [after] = useState(() => new URLSearchParams(window.location.search).get("round") === "after");
+  const [locked, setLocked] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [title, setTitle] = useState("");
@@ -144,7 +153,8 @@ export default function PreEngagementIntake() {
     const toolStack = [...tools, otherTools.trim()].filter(Boolean).join("; ");
 
     const answers = {
-      formType: "Pre-Session Questions",
+      formType: after ? "Follow-Up Questions" : "Pre-Session Questions",
+      round: after ? "after" : "before",
       client_name: orgName.trim(),
       participant_name: name.trim(),
       participant_title: title.trim(),
@@ -158,11 +168,13 @@ export default function PreEngagementIntake() {
       baseline_scorecard: scorecard,
       average_baseline_score: average,
       personal_drag_hours: hours,
-      win_definition: win.trim(),
+      win_definition: after ? "" : win.trim(),
+      ...(after ? { change_locked: locked, change_note: win.trim() } : {}),
       submitted_at: new Date().toISOString(),
     };
 
     const notes = [
+      ...(after ? ["FOLLOW-UP", ...(locked ? [`Change in place: ${labelOf(LOCKED, locked)}`] : [])] : []),
       `Team: ${team.trim()}`,
       `Bottleneck: ${labelOf(BOTTLENECKS, bottleneck)}`,
       `AI use: ${labelOf(AI_USE, aiUse)}`,
@@ -170,7 +182,7 @@ export default function PreEngagementIntake() {
       `Weekly hours: ${labelOf(HOURS, hours)}`,
       ...(toolStack ? [`Tools: ${toolStack}`] : []),
       ...(weeklyTask.trim() ? [`Weekly task: ${weeklyTask.trim()}`] : []),
-      ...(win.trim() ? [`Worth it if: ${win.trim()}`] : []),
+      ...(win.trim() ? [`${after ? "What changed" : "Worth it if"}: ${win.trim()}`] : []),
     ].join(" | ");
 
     try {
@@ -206,7 +218,7 @@ export default function PreEngagementIntake() {
       <SectionDark className="pt-28 md:pt-36 pb-16 text-center">
         <div className="max-w-3xl mx-auto px-4">
           <h1 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-6 leading-tight">
-            Before our session
+            {after ? "After our session" : "Before our session"}
           </h1>
           <p className="text-lg text-white/80 leading-relaxed">
             About 3 minutes. Answer from your own daily work. There are no right answers, and you can skip anything not marked with a star.
@@ -221,8 +233,10 @@ export default function PreEngagementIntake() {
               <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto mb-4" />
               <h2 className="text-2xl md:text-3xl font-light mb-4">Thank you, {name}</h2>
               <p className="text-foreground/70 leading-relaxed">
-                Your answers were received. In the session, your team will map one real workflow and work on its weakest step.
-                If teammates have not filled this in yet, please send them the link.
+                {after
+                  ? "Your answers were received. We will compare them with where your team started."
+                  : "Your answers were received. In the session, your team will map one real workflow and work on its weakest step."}
+                {" "}If teammates have not filled this in yet, please send them the link.
               </p>
             </Card>
           ) : (
@@ -301,7 +315,13 @@ export default function PreEngagementIntake() {
                   <Pick options={HOURS} value={hours} onChange={setHours} />
                 </Question>
 
-                <Question title="What would make this session worth your time?">
+                {after && (
+                  <Question title="Is the change your group chose in place?">
+                    <Pick options={LOCKED} value={locked} onChange={setLocked} />
+                  </Question>
+                )}
+
+                <Question title={after ? "What is different since our session?" : "What would make this session worth your time?"}>
                   <textarea
                     rows={3}
                     value={win}
