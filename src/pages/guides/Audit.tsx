@@ -46,13 +46,13 @@ const Audit = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-6">
-              <Button asChild size="lg" className="text-lg px-8 py-6 h-auto bg-white !text-black hover:bg-white/90">
+              <Button asChild size="lg" className="text-base px-7 py-4 h-auto bg-white !text-black hover:bg-white/90">
                 <a href={purchaseUrl} target="_blank" rel="noopener noreferrer">
-                  Get Audit by Lumina — $297
+                  Get Your Score — $297
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </a>
               </Button>
-              <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6 h-auto border-white/30 text-white bg-transparent hover:bg-white/10">
+              <Button asChild variant="outline" size="lg" className="text-base px-7 py-4 h-auto border-white/30 text-white bg-transparent hover:bg-white/10">
                 <Link to="/audit/assessment">
                   Already Purchased? Launch Audit
                 </Link>
@@ -189,13 +189,13 @@ const Audit = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Button asChild size="lg" className="text-lg px-8 py-6 h-auto">
+            <Button asChild size="lg" className="text-base px-7 py-4 h-auto">
               <a href={purchaseUrl} target="_blank" rel="noopener noreferrer">
-                Get Audit by Lumina — $297
+                Get Your Score — $297
                 <ArrowRight className="w-4 h-4 ml-2" />
               </a>
             </Button>
-            <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6 h-auto">
+            <Button asChild variant="outline" size="lg" className="text-base px-7 py-4 h-auto">
               <Link to="/audit/assessment">
                 Already Purchased? Launch Audit
               </Link>

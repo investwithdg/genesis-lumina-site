@@ -9,7 +9,7 @@ const MobileStickyBar = () => {
       <SupercarBadge className="w-7 h-7 text-white/70 shrink-0" />
       <Button asChild size="sm" className="flex-1 gap-1.5 min-h-[44px] bg-white text-foreground hover:bg-white/90 rounded-md label-mono">
         <Link to="/field-guides/audit">
-          Audit by Lumina
+          Get Your Score
           <ArrowRight className="w-4 h-4" />
         </Link>
       </Button>

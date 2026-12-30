@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronLeft, ChevronRight, Sprout } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface Tier {
   step: string;
@@ -185,34 +185,16 @@ const OfferStackLadder = ({ dark = true }: OfferStackLadderProps) => {
         ))}
       </div>
 
-      {/* Engine Tree note + Self-Serve Field Guides */}
-      <div className="mt-6 grid md:grid-cols-2 gap-4">
-        <div
-          className={`flex items-center gap-3 px-5 py-4 rounded-md border ${
-            dark
-              ? "bg-primary/15 border-primary/40 text-white/85"
-              : "bg-emerald-50 border-emerald-200 text-foreground"
-          }`}
-        >
-          <Sprout className="w-4 h-4 text-primary shrink-0" />
-          <p className="text-xs leading-relaxed">
-            <span className="font-medium">One progression:</span> Audit identifies the weakest engine · Labs &amp; Compass fix it · Ignite keeps it compounding · S³ prepares the whole company.
-          </p>
-        </div>
-
+      {/* Subtle self-serve Field Guides link */}
+      <div className="mt-4">
         <Link
           to="/field-guides"
-          className={`flex items-center justify-between gap-4 px-5 py-4 rounded-md border transition-colors ${
-            dark
-              ? "border-dashed border-white/20 bg-white/[0.02] hover:bg-white/[0.06] text-white"
-              : "border-dashed border-foreground/20 bg-foreground/[0.02] hover:border-foreground/40 text-foreground"
+          className={`inline-flex items-center gap-2 text-xs font-mono transition-colors ${
+            dark ? "text-white/55 hover:text-white" : "text-foreground/55 hover:text-foreground"
           }`}
         >
-          <div>
-            <div className={`label-mono mb-1 ${bandCls}`}>SELF-SERVE PLAYBOOKS · $47</div>
-            <div className="text-sm font-medium">Analog &amp; Harvest Field Guides</div>
-          </div>
-          <ArrowRight className={`w-4 h-4 shrink-0 ${dark ? "text-white/60" : "text-foreground/60"}`} />
+          <span>Looking for our $47 self-serve playbooks? Explore Analog &amp; Harvest Field Guides</span>
+          <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
     </div>

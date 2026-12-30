@@ -94,9 +94,9 @@ export default function EngineFamilyDetail() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button asChild size="lg" className="text-base px-8 py-6 h-auto bg-white !text-black hover:bg-white/90">
+            <Button asChild size="lg" className="text-sm px-7 py-4 h-auto bg-white !text-black hover:bg-white/90">
               <Link to="/field-guides/audit" className="gap-2">
-                Score This Engine with Audit by Lumina ($297)
+                Score This Engine
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>
@@ -308,13 +308,13 @@ export default function EngineFamilyDetail() {
             Start with Audit by Lumina ($297). Twenty minutes, fifty plain-English questions, and a clear score showing where to focus first.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="text-lg px-8 py-6 h-auto bg-white !text-black hover:bg-white/90">
+            <Button asChild size="lg" className="text-sm px-7 py-4 h-auto bg-white !text-black hover:bg-white/90">
               <Link to="/field-guides/audit" className="gap-2">
-                Start Audit by Lumina ($297)
-                <ArrowRight className="w-5 h-5" />
+                Get Your Score
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6 h-auto border-white/30 text-white bg-transparent hover:bg-white/10">
+            <Button asChild variant="outline" size="lg" className="text-sm px-7 py-4 h-auto border-white/30 text-white bg-transparent hover:bg-white/10">
               <Link to="/engines">Explore all 8 engine families</Link>
             </Button>
           </div>

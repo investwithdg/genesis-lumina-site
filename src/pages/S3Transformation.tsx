@@ -76,10 +76,10 @@ const S3Transformation = () => {
             Is <span className="font-medium">S³</span> the right conversation?
           </h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="text-lg px-8 py-6 h-auto bg-white !text-black hover:bg-white/90">
-              <Link to="/field-guides/audit" className="gap-2">Start with Audit by Lumina ($297)<ArrowRight className="w-5 h-5" /></Link>
+            <Button asChild size="lg" className="text-sm px-7 py-4 h-auto bg-white !text-black hover:bg-white/90">
+              <Link to="/field-guides/audit" className="gap-2">Score Your Business First<ArrowRight className="w-4 h-4" /></Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6 h-auto border-white/30 text-white bg-transparent hover:bg-white/10">
+            <Button asChild variant="outline" size="lg" className="text-sm px-7 py-4 h-auto border-white/30 text-white bg-transparent hover:bg-white/10">
               <Link to="/ignite">Start at Ignite instead</Link>
             </Button>
           </div>

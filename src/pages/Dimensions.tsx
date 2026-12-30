@@ -77,10 +77,10 @@ const Dimensions = () => {
           <p className="text-lg text-white/70 mb-10">
             Audit by Lumina ($297) scores your entire business in 20 minutes and shows you which dimension is holding back the rest.
           </p>
-          <Button asChild size="lg" className="text-lg px-8 py-6 h-auto bg-white !text-black hover:bg-white/90">
+          <Button asChild size="lg" className="text-sm px-7 py-4 h-auto bg-white !text-black hover:bg-white/90">
             <Link to="/field-guides/audit" className="gap-2">
-              Start Audit by Lumina — $297
-              <ArrowRight className="w-5 h-5" />
+              Get Your Score
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </Button>
         </div>

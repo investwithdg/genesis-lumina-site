@@ -208,9 +208,9 @@ const About = () => {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="text-base px-8 py-6 h-auto bg-white text-foreground hover:bg-white/90 rounded-md gap-2 label-mono">
+            <Button asChild size="lg" className="text-sm px-7 py-4 h-auto bg-white text-foreground hover:bg-white/90 rounded-md gap-2 label-mono">
               <Link to="/field-guides/audit">
-                Start Audit by Lumina — $297
+                Find Your Bottleneck
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>

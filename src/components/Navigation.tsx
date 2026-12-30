@@ -30,13 +30,12 @@ const Navigation = () => {
 
   const isCurrentPage = (p: string) => location.pathname === p;
   const isOffersActive = offersLinks.some((l) => location.pathname === l.path);
-  const isResourcesActive = resourcesLinks.some((l) => location.pathname === l.path)
-    || location.pathname.startsWith("/engines/")
-    || location.pathname.startsWith("/dimensions/");
+  const isResourcesActive =
+    resourcesLinks.some((l) => location.pathname === l.path) ||
+    location.pathname.startsWith("/engines/") ||
+    location.pathname.startsWith("/dimensions/");
 
   const linkBase = "label-mono transition-colors";
-  const activeUnderline =
-    "relative after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-px after:w-full after:bg-ember";
 
   return (
     <header className="sticky top-0 z-50 w-full bg-foreground/90 backdrop-blur-md border-b border-white/10">
@@ -56,7 +55,7 @@ const Navigation = () => {
             <div className="relative group">
               <button
                 className={`${linkBase} flex items-center gap-1.5 ${
-                  isOffersActive ? "text-white " + activeUnderline : "text-white/60 hover:text-white"
+                  isOffersActive ? "text-white" : "text-white/60 hover:text-white"
                 }`}
               >
                 Offers
@@ -84,7 +83,7 @@ const Navigation = () => {
             <div className="relative group">
               <button
                 className={`${linkBase} flex items-center gap-1.5 ${
-                  isResourcesActive ? "text-white " + activeUnderline : "text-white/60 hover:text-white"
+                  isResourcesActive ? "text-white" : "text-white/60 hover:text-white"
                 }`}
               >
                 Resources
@@ -109,31 +108,30 @@ const Navigation = () => {
               </div>
             </div>
 
-            {/* Standalone Operations Benchmark Link (promoted out of Resources) */}
+            {/* Standalone Operations Benchmark Link (clean, no dot) */}
             <Link
               to="/benchmark"
-              className={`${linkBase} inline-flex items-center gap-2 px-3 py-1.5 rounded-md border transition-all ${
+              className={`${linkBase} ${
                 isCurrentPage("/benchmark")
-                  ? "border-ember/70 bg-ember/15 text-white"
-                  : "border-white/15 bg-white/[0.04] text-white/85 hover:border-ember/60 hover:text-white"
+                  ? "text-white"
+                  : "text-white/80 hover:text-white"
               }`}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-ember" />
               Ops Benchmark
             </Link>
 
             <Link
               to="/about"
               className={`${linkBase} ${
-                isCurrentPage("/about") ? "text-white " + activeUnderline : "text-white/60 hover:text-white"
+                isCurrentPage("/about") ? "text-white" : "text-white/60 hover:text-white"
               }`}
             >
               About
             </Link>
 
-            <Button asChild size="sm" className="gap-2 bg-white text-foreground hover:bg-white/90 rounded-md label-mono">
+            <Button asChild size="sm" className="gap-1.5 bg-white text-foreground hover:bg-white/90 rounded-md px-4 h-9 label-mono">
               <Link to="/field-guides/audit">
-                Audit by Lumina
+                Get Your Score
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </Button>
@@ -153,14 +151,11 @@ const Navigation = () => {
             <div className="pb-2">
               <Link
                 to="/benchmark"
-                className="flex items-center justify-between px-3 py-3 min-h-[44px] text-sm font-medium rounded-md border border-ember/50 bg-ember/10 text-white"
+                className="flex items-center justify-between px-3 py-3 min-h-[44px] text-sm font-medium rounded-md border border-white/15 bg-white/[0.04] text-white"
                 onClick={() => setIsMenuOpen(false)}
               >
-                <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-ember" />
-                  Take the Operations Benchmark
-                </span>
-                <ArrowRight className="w-4 h-4 text-ember" />
+                <span>Operations Benchmark</span>
+                <ArrowRight className="w-4 h-4 text-white/60" />
               </Link>
             </div>
 
@@ -211,7 +206,7 @@ const Navigation = () => {
             <div className="pt-4">
               <Button asChild size="sm" className="w-full gap-2 bg-white text-foreground hover:bg-white/90 rounded-md">
                 <Link to="/field-guides/audit" onClick={() => setIsMenuOpen(false)}>
-                  Start Audit by Lumina ($297)
+                  Get Your Score
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </Button>

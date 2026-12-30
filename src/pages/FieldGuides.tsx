@@ -88,9 +88,9 @@ const FieldGuides = () => {
             <p className="text-sm text-foreground/65 mb-6 leading-relaxed">
               Every engagement starts with <strong>Audit by Lumina ($297)</strong> so we both walk in looking at the same objective score — not guesswork.
             </p>
-            <Button asChild size="lg" className="bg-foreground text-white hover:bg-foreground/90">
+            <Button asChild size="lg" className="bg-foreground text-white hover:bg-foreground/90 px-7 py-4 h-auto text-sm">
               <Link to="/field-guides/audit" className="gap-2">
-                Start with Audit by Lumina ($297)
+                Get Your Score
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>

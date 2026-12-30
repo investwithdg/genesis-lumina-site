@@ -15,7 +15,7 @@ const BookCallButton = ({
   variant = "default",
   size = "default",
   className = "",
-  children = "Start Audit by Lumina — $297",
+  children = "Get Your Score",
 }: BookCallButtonProps) => {
   return (
     <Button asChild variant={variant} size={size} className={className}>

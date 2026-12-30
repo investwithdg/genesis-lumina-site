@@ -146,10 +146,10 @@ const Ignite = () => {
             We don't sell hourly developer tickets, and we don't hand you academic homework. We act as your external Chief Systems Architect — inspecting your operational telemetry, engineering exact technical specifications for your team to execute, and systematically decoupling the founder from daily delivery.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-            <Button asChild size="lg" className="text-base px-8 py-6 h-auto bg-white !text-black hover:bg-white/90 font-medium">
+            <Button asChild size="lg" className="text-sm px-7 py-4 h-auto bg-white !text-black hover:bg-white/90 font-medium">
               <Link to="/field-guides/audit" className="gap-2">
-                Start with Audit by Lumina ($297)
-                <ArrowRight className="w-5 h-5" />
+                Score Your Business First
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>
             <p className="text-xs text-white/50 font-mono">
@@ -473,10 +473,10 @@ const Ignite = () => {
             Every Ignite engagement starts with Audit by Lumina ($297). You complete the 50-question diagnostic, isolate your weakest engine, and we map your 90-day architecture plan from real scores.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="text-base px-8 py-6 h-auto bg-white !text-black hover:bg-white/90 font-medium">
+            <Button asChild size="lg" className="text-sm px-7 py-4 h-auto bg-white !text-black hover:bg-white/90 font-medium">
               <Link to="/field-guides/audit" className="gap-2">
-                Start Audit by Lumina ($297)
-                <ArrowRight className="w-5 h-5" />
+                Get Your Score
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="text-base px-8 py-6 h-auto border-white/30 text-white bg-transparent hover:bg-white/10">

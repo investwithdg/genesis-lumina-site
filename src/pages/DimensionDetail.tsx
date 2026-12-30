@@ -61,9 +61,9 @@ export default function DimensionDetail() {
             {dimension.headline}
           </p>
 
-          <Button asChild size="lg" className="text-base px-8 py-6 h-auto bg-white !text-black hover:bg-white/90">
+          <Button asChild size="lg" className="text-sm px-7 py-4 h-auto bg-white !text-black hover:bg-white/90">
             <Link to="/field-guides/audit" className="gap-2">
-              Measure Your {dimension.name} with Audit by Lumina ($297)
+              Measure Your {dimension.name}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </Button>
@@ -173,13 +173,13 @@ export default function DimensionDetail() {
             Complete Audit by Lumina ($297) in 20 minutes to see where all five dimensions stand across your business.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="text-lg px-8 py-6 h-auto bg-white !text-black hover:bg-white/90">
+            <Button asChild size="lg" className="text-sm px-7 py-4 h-auto bg-white !text-black hover:bg-white/90">
               <Link to="/field-guides/audit" className="gap-2">
-                Start Audit by Lumina — $297
-                <ArrowRight className="w-5 h-5" />
+                Get Your Score
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6 h-auto border-white/30 text-white bg-transparent hover:bg-white/10">
+            <Button asChild variant="outline" size="lg" className="text-sm px-7 py-4 h-auto border-white/30 text-white bg-transparent hover:bg-white/10">
               <Link to="/engines">Explore the 8 Engine Families</Link>
             </Button>
           </div>

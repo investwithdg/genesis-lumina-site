@@ -11,7 +11,6 @@ import EngineFamiliesGrid from "@/components/EngineFamiliesGrid";
 import EngineHealthBar from "@/components/EngineHealthBar";
 import OfferStackLadder from "@/components/OfferStackLadder";
 import ClientLogoCarousel from "@/components/ClientLogoCarousel";
-import ClientReviewsSection from "@/components/ClientReviewsSection";
 import { SupercarSide } from "@/components/SupercarMotifs";
 import { ArrowRight, BarChart3, Quote } from "lucide-react";
 
@@ -20,7 +19,7 @@ const Index = () => {
     <div className="min-h-screen bg-foreground text-white">
       <Navigation />
 
-      {/* Hero — animated supercar enters */}
+      {/* Hero — sharp HD looping supercar */}
       <SectionDark className="min-h-[92vh] flex items-center" motif="none" scrim={false}>
         <SupercarSide
           className="absolute inset-0 w-full h-full object-cover supercar-enter pointer-events-none select-none"
@@ -45,15 +44,15 @@ const Index = () => {
             <br className="hidden md:block" />
             We engineer the ones that <span className="font-semibold">determine performance.</span>
           </h1>
-          <p className="text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl mb-12">
-            Genesis Lumina diagnoses, engineers, measures, and governs the business engines that decide how your organization actually performs — so growth compounds instead of leaks.
+          <p className="text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl mb-10">
+            We find what's slowing your business down, fix how it runs, and hand it back so your team owns it — and growth actually sticks.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
-            <Button asChild size="lg" className="text-base px-8 py-6 h-auto bg-white text-foreground hover:bg-white/90 rounded-md gap-2 label-mono">
-              <Link to="/field-guides/audit">Start Audit by Lumina — $297<ArrowRight className="w-4 h-4" /></Link>
+            <Button asChild size="lg" className="text-sm px-6 py-4 h-auto bg-white text-foreground hover:bg-white/90 rounded-md gap-2 label-mono">
+              <Link to="/field-guides/audit">Find Your Bottleneck<ArrowRight className="w-4 h-4" /></Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="text-base px-8 py-6 h-auto border-white/25 text-white bg-transparent hover:bg-white/10 rounded-md label-mono">
-              <Link to="/benchmark">Take the Operations Benchmark</Link>
+            <Button asChild variant="outline" size="lg" className="text-sm px-6 py-4 h-auto border-white/25 text-white bg-transparent hover:bg-white/10 rounded-md label-mono">
+              <Link to="/benchmark">Take the Ops Benchmark</Link>
             </Button>
           </div>
         </div>
@@ -137,7 +136,7 @@ const Index = () => {
               </p>
             </div>
             <div className="shrink-0 w-full md:w-auto">
-              <Button asChild size="lg" className="w-full md:w-auto bg-white text-foreground hover:bg-white/90 px-8 py-6 h-auto gap-2 label-mono">
+              <Button asChild size="lg" className="w-full md:w-auto bg-white text-foreground hover:bg-white/90 px-7 py-4 h-auto gap-2 label-mono text-sm">
                 <Link to="/benchmark">
                   Take the Benchmark
                   <ArrowRight className="w-4 h-4" />
@@ -160,7 +159,7 @@ const Index = () => {
               The <span className="font-semibold">offer stack.</span>
             </h2>
             <p className="text-lg text-white/60">
-              Start with Audit by Lumina ($297) and move horizontally across the ladder as your business grows. Every rung serves a clear stage of engine work.
+              Start by scoring your business and move horizontally across the ladder as you grow. Every stage solves a clear operational problem.
             </p>
           </div>
           <OfferStackLadder dark />
@@ -217,9 +216,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Verified Client Reviews & ROI Telemetry */}
-      <ClientReviewsSection limit={3} showAllLink={true} />
-
       {/* Final CTA */}
       <SectionDark className="px-8 py-24 md:py-32" collage="hero">
         <div className="max-w-3xl mx-auto text-center relative z-10">
@@ -229,16 +225,16 @@ const Index = () => {
             <span className="h-px w-6 bg-ember" />
           </div>
           <h2 className="font-display text-4xl md:text-6xl font-light text-white mb-6 tracking-tight leading-[1.02]">
-            Start with <span className="font-semibold">Audit by Lumina.</span>
+            See where your business <span className="font-semibold">actually stands.</span>
           </h2>
           <p className="text-lg text-white/65 mb-10">
-            Twenty minutes. Fifty questions. Leave with an objective score across all five dimensions, your weakest engine identified, and a clear roadmap for what to fix first.
+            Twenty minutes. Fifty plain-English questions. Leave with an objective score across all five dimensions, your weakest engine identified, and a clear roadmap for what to fix first.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-12">
-            <Button asChild size="lg" className="text-base px-8 py-6 h-auto bg-white text-foreground hover:bg-white/90 rounded-md gap-2 label-mono">
-              <Link to="/field-guides/audit">Get Audit by Lumina — $297<ArrowRight className="w-4 h-4" /></Link>
+            <Button asChild size="lg" className="text-sm px-7 py-4 h-auto bg-white text-foreground hover:bg-white/90 rounded-md gap-2 label-mono">
+              <Link to="/field-guides/audit">Get Your Score<ArrowRight className="w-4 h-4" /></Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="text-base px-8 py-6 h-auto border-white/25 text-white bg-transparent hover:bg-white/10 rounded-md label-mono">
+            <Button asChild variant="outline" size="lg" className="text-sm px-7 py-4 h-auto border-white/25 text-white bg-transparent hover:bg-white/10 rounded-md label-mono">
               <Link to="/benchmark">Operations Benchmark</Link>
             </Button>
           </div>

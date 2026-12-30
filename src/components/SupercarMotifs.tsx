@@ -1,14 +1,18 @@
 /**
  * Supercar & Engine visual motif library.
- * Animated GIFs power the signature Hero Supercar Side, Engine Block, and Airflow surfaces;
+ * Full-resolution 24-bit looping H.264 MP4s (with native HD PNG posters) power the signature
+ * Supercar Side, Engine Block, and Airflow surfaces with zero GIF grain or color banding.
  * Front, Rear, and Wheel remain crisp studio stills.
  */
-import supercarSideGif from "@/assets/supercar-side.gif";
+import supercarSideVideo from "@/assets/supercar-side.mp4";
+import supercarSideImg from "@/assets/supercar-side.png";
 import supercarFrontImg from "@/assets/supercar-front.png";
 import supercarRearImg from "@/assets/supercar-rear.png";
-import motifEngineGif from "@/assets/motif-engine.gif";
+import motifEngineVideo from "@/assets/motif-engine.mp4";
+import motifEngineImg from "@/assets/motif-engine.png";
 import motifWheelImg from "@/assets/motif-wheel.png";
-import motifAirflowGif from "@/assets/motif-airflow.gif";
+import motifAirflowVideo from "@/assets/motif-airflow.mp4";
+import motifAirflowImg from "@/assets/motif-airflow.png";
 
 interface MotifProps {
   className?: string;
@@ -21,12 +25,17 @@ const imageBlend: React.CSSProperties = {
 };
 
 /* ─────────────────────────────────────────────────────────────
-   1. SIDE PROFILE — animated hero mascot (looping studio sweep)
+   1. SIDE PROFILE — HD looping studio sweep
    ───────────────────────────────────────────────────────────── */
 export const SupercarSide = ({ className, style }: MotifProps) => (
-  <img
-    src={supercarSideGif}
-    alt=""
+  <video
+    src={supercarSideVideo}
+    poster={supercarSideImg}
+    autoPlay
+    loop
+    muted
+    playsInline
+    preload="auto"
     aria-hidden
     className={className}
     style={{ ...imageBlend, ...style }}
@@ -74,28 +83,36 @@ export const SupercarBadge = ({ className, style }: MotifProps) => (
 );
 
 /* ─────────────────────────────────────────────────────────────
-   5. ENGINE MOTIF — animated looping studio rim-light
+   5. ENGINE MOTIF — HD looping studio rim-light
    ───────────────────────────────────────────────────────────── */
 export const EngineMotif = ({ className, style }: MotifProps) => (
-  <img
-    src={motifEngineGif}
-    alt=""
+  <video
+    src={motifEngineVideo}
+    poster={motifEngineImg}
+    autoPlay
+    loop
+    muted
+    playsInline
+    preload="metadata"
     aria-hidden
-    loading="lazy"
     className={className}
     style={{ ...imageBlend, ...style }}
   />
 );
 
 /* ─────────────────────────────────────────────────────────────
-   6. AIRFLOW MOTIF — animated wind-tunnel streamlines
+   6. AIRFLOW MOTIF — HD looping wind-tunnel streamlines
    ───────────────────────────────────────────────────────────── */
 export const AirflowMotif = ({ className, style }: MotifProps) => (
-  <img
-    src={motifAirflowGif}
-    alt=""
+  <video
+    src={motifAirflowVideo}
+    poster={motifAirflowImg}
+    autoPlay
+    loop
+    muted
+    playsInline
+    preload="metadata"
     aria-hidden
-    loading="lazy"
     className={className}
     style={{ ...imageBlend, ...style }}
   />
