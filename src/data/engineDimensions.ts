@@ -60,7 +60,7 @@ export const ENGINE_DIMENSIONS_DATA: Record<string, EngineDimensionData> = {
       after: "Every signed client automatically triggers the exact same kickoff checklist, intake form, and welcome schedule — zero missed steps.",
     },
     howAuditScoresIt:
-      "In Audit by Lumina, we score Reliability from 1 to 5 based on how repeatable your outcomes are, how often work slips through the cracks, and whether your quality holds up under busy periods.",
+      "In Audit by Lumina, we ask one Reliability question about each of your eight engines: how repeatable the outcome is and how often work slips. Those eight answers make your Reliability score out of 100.",
   },
 
   efficiency: {
@@ -103,7 +103,7 @@ export const ENGINE_DIMENSIONS_DATA: Record<string, EngineDimensionData> = {
       after: "Half the steps were cut completely and the rest were routed cleanly — dropping a 2-week delay down to a single day.",
     },
     howAuditScoresIt:
-      "In Audit by Lumina, we score Efficiency by looking at manual handoffs, duplicate data entry, cycle times, and how much team capacity is lost to busywork.",
+      "In Audit by Lumina, we ask one Efficiency question about each of your eight engines: where time and capacity are lost. Those eight answers make your Efficiency score out of 100.",
   },
 
   measurability: {
@@ -146,7 +146,7 @@ export const ENGINE_DIMENSIONS_DATA: Record<string, EngineDimensionData> = {
       after: "A simple weekly scorecard tracks lead speed, active workload, and project margins in five minutes every Monday.",
     },
     howAuditScoresIt:
-      "In Audit by Lumina, we score Measurability on whether you have reliable visibility, live tracking, and clear numbers guiding weekly leadership decisions.",
+      "In Audit by Lumina, we ask one Measurability question about each of your eight engines: whether you can see how it is doing. Those eight answers make your Measurability score out of 100.",
   },
 
   transferability: {
@@ -189,7 +189,7 @@ export const ENGINE_DIMENSIONS_DATA: Record<string, EngineDimensionData> = {
       after: "Clear playbooks, pricing guardrails, and ownership handoffs freed 15+ hours a week and let the team run delivery independently.",
     },
     howAuditScoresIt:
-      "In Audit by Lumina, we score Transferability on documentation quality, founder dependency, delegation clarity, and whether the business can operate cleanly without key-person risk.",
+      "In Audit by Lumina, we ask one Transferability question about each of your eight engines: whether it runs without the founder. Those eight answers make your Transferability score out of 100.",
   },
 
   adaptability: {
@@ -232,7 +232,7 @@ export const ENGINE_DIMENSIONS_DATA: Record<string, EngineDimensionData> = {
       after: "A clean, well-documented structure lets the team add new service lines or swap tools in an afternoon without starting over.",
     },
     howAuditScoresIt:
-      "In Audit by Lumina, we score Adaptability on how well your systems absorb higher volume, handle change, and support ongoing improvement without constant rebuilds.",
+      "In Audit by Lumina, we ask one Adaptability question about each of your eight engines: how it copes with growth and change. Those eight answers make your Adaptability score out of 100.",
   },
 };
 

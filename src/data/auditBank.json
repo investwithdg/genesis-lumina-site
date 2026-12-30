@@ -1,0 +1,1016 @@
+{
+ "profile": [
+  {
+   "id": "industry",
+   "question": "What industry are you in?",
+   "format": "short text"
+  },
+  {
+   "id": "offer",
+   "question": "What do you sell, and to whom?",
+   "format": "short text"
+  },
+  {
+   "id": "revenue",
+   "question": "Annual revenue",
+   "format": "Under $250K | $250K-$1M | $1M-$3M | $3M-$10M | Over $10M"
+  },
+  {
+   "id": "team",
+   "question": "People working in the business, including contractors",
+   "format": "1-3 | 4-10 | 11-25 | 26-75 | 76+"
+  },
+  {
+   "id": "founder",
+   "question": "Where does the founder's week mostly go?",
+   "format": "Delivery | Selling | Managing and firefighting | Strategy and building"
+  },
+  {
+   "id": "goal",
+   "question": "What must be true 12 months from now?",
+   "format": "short text"
+  },
+  {
+   "id": "critical",
+   "question": "Which 3 engines matter most to that goal? Rank them.",
+   "format": "pick 3 of the 8"
+  },
+  {
+   "id": "pain",
+   "question": "What is the biggest problem in the business right now?",
+   "format": "short text"
+  },
+  {
+   "id": "tried",
+   "question": "What have you already tried to fix it?",
+   "format": "short text"
+  },
+  {
+   "id": "horizon",
+   "question": "Are you preparing to scale, sell or hand over, and by when?",
+   "format": "short text"
+  }
+ ],
+ "scored": [
+  {
+   "id": "GR-REL",
+   "engine": "Growth",
+   "dimension": "Reliability",
+   "question": "Over the last 6 months, how steady has the flow of new sales opportunities been?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Steady every month, from sources we actively run"
+    },
+    {
+     "points": 2,
+     "text": "Mostly steady, with an occasional thin month"
+    },
+    {
+     "points": 1,
+     "text": "Swings widely between busy and empty"
+    },
+    {
+     "points": 0,
+     "text": "Unpredictable; we take what shows up"
+    }
+   ]
+  },
+  {
+   "id": "GR-EFF",
+   "engine": "Growth",
+   "dimension": "Efficiency",
+   "question": "When a new lead comes in, what happens in the first business day?",
+   "options": [
+    {
+     "points": 3,
+     "text": "They are qualified and answered the same day by a set process"
+    },
+    {
+     "points": 2,
+     "text": "They usually get a reply that day, qualified loosely"
+    },
+    {
+     "points": 1,
+     "text": "Reply depends on who notices and how busy they are"
+    },
+    {
+     "points": 0,
+     "text": "Leads often wait several days or get missed"
+    }
+   ]
+  },
+  {
+   "id": "GR-MEA",
+   "engine": "Growth",
+   "dimension": "Measurability",
+   "question": "Can you see where each lead came from and where deals stall?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Yes, source and stage are recorded for every deal"
+    },
+    {
+     "points": 2,
+     "text": "Mostly, though records have gaps"
+    },
+    {
+     "points": 1,
+     "text": "Only from memory or a partial list"
+    },
+    {
+     "points": 0,
+     "text": "No"
+    }
+   ]
+  },
+  {
+   "id": "GR-TRA",
+   "engine": "Growth",
+   "dimension": "Transferability",
+   "question": "Who can take a deal from first conversation to signature?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Others close routinely without the founder"
+    },
+    {
+     "points": 2,
+     "text": "Others close smaller deals; founder closes large ones"
+    },
+    {
+     "points": 1,
+     "text": "Others help, but the founder closes nearly all"
+    },
+    {
+     "points": 0,
+     "text": "Only the founder sells"
+    }
+   ]
+  },
+  {
+   "id": "GR-ADA",
+   "engine": "Growth",
+   "dimension": "Adaptability",
+   "question": "The last time you tried a new channel or offer, how did it go?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Run as a defined test, then kept or dropped on results"
+    },
+    {
+     "points": 2,
+     "text": "Tried with a loose plan and reviewed informally"
+    },
+    {
+     "points": 1,
+     "text": "Started, then faded without a decision"
+    },
+    {
+     "points": 0,
+     "text": "We have not tried one in the past year"
+    }
+   ]
+  },
+  {
+   "id": "OP-REL",
+   "engine": "Operations",
+   "dimension": "Reliability",
+   "question": "How often is client work delivered on time and to standard without a last-minute rescue?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Almost always"
+    },
+    {
+     "points": 2,
+     "text": "Usually; rescues are occasional"
+    },
+    {
+     "points": 1,
+     "text": "Rescues happen most weeks"
+    },
+    {
+     "points": 0,
+     "text": "Delivery depends on constant rescuing"
+    }
+   ]
+  },
+  {
+   "id": "OP-EFF",
+   "engine": "Operations",
+   "dimension": "Efficiency",
+   "question": "How much of the team's week goes to re-typing, chasing updates and manual admin?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Very little; routine steps are automated or templated"
+    },
+    {
+     "points": 2,
+     "text": "Some, in a few known places"
+    },
+    {
+     "points": 1,
+     "text": "A large share for several people"
+    },
+    {
+     "points": 0,
+     "text": "Much of the week, for most of the team"
+    }
+   ]
+  },
+  {
+   "id": "OP-MEA",
+   "engine": "Operations",
+   "dimension": "Measurability",
+   "question": "Right now, how would you find out which jobs are stuck or late?",
+   "options": [
+    {
+     "points": 3,
+     "text": "One live view shows it"
+    },
+    {
+     "points": 2,
+     "text": "A tracker shows it if people keep it updated"
+    },
+    {
+     "points": 1,
+     "text": "By asking around"
+    },
+    {
+     "points": 0,
+     "text": "A client tells us"
+    }
+   ]
+  },
+  {
+   "id": "OP-TRA",
+   "engine": "Operations",
+   "dimension": "Transferability",
+   "question": "Could a new hire run your core delivery process from written instructions?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Yes, within weeks"
+    },
+    {
+     "points": 2,
+     "text": "For most steps, with some shadowing"
+    },
+    {
+     "points": 1,
+     "text": "Only after months of shadowing"
+    },
+    {
+     "points": 0,
+     "text": "Nothing usable is written"
+    }
+   ]
+  },
+  {
+   "id": "OP-ADA",
+   "engine": "Operations",
+   "dimension": "Adaptability",
+   "question": "If client volume doubled next quarter, what would happen to delivery?",
+   "options": [
+    {
+     "points": 3,
+     "text": "It would absorb it with planned hiring"
+    },
+    {
+     "points": 2,
+     "text": "It would strain but hold"
+    },
+    {
+     "points": 1,
+     "text": "Quality would clearly drop"
+    },
+    {
+     "points": 0,
+     "text": "It would break"
+    }
+   ]
+  },
+  {
+   "id": "IN-REL",
+   "engine": "Intelligence",
+   "dimension": "Reliability",
+   "question": "When two people report the same number, do they match?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Yes, one agreed source and definition"
+    },
+    {
+     "points": 2,
+     "text": "Usually"
+    },
+    {
+     "points": 1,
+     "text": "Often not"
+    },
+    {
+     "points": 0,
+     "text": "There is no shared number to compare"
+    }
+   ]
+  },
+  {
+   "id": "IN-EFF",
+   "engine": "Intelligence",
+   "dimension": "Efficiency",
+   "question": "How long does it take to answer 'how did we do last week?'",
+   "options": [
+    {
+     "points": 3,
+     "text": "Minutes, from a dashboard already updated"
+    },
+    {
+     "points": 2,
+     "text": "Under an hour of pulling"
+    },
+    {
+     "points": 1,
+     "text": "Half a day or more"
+    },
+    {
+     "points": 0,
+     "text": "We cannot answer it reliably"
+    }
+   ]
+  },
+  {
+   "id": "IN-MEA",
+   "engine": "Intelligence",
+   "dimension": "Measurability",
+   "question": "Which leading indicators (pipeline, backlog, capacity) do you review?",
+   "options": [
+    {
+     "points": 3,
+     "text": "A set list, reviewed weekly"
+    },
+    {
+     "points": 2,
+     "text": "A few, reviewed irregularly"
+    },
+    {
+     "points": 1,
+     "text": "Mainly revenue and bank balance"
+    },
+    {
+     "points": 0,
+     "text": "None until a problem appears"
+    }
+   ]
+  },
+  {
+   "id": "IN-TRA",
+   "engine": "Intelligence",
+   "dimension": "Transferability",
+   "question": "Can a manager act on the numbers without the founder explaining them?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Yes, routinely"
+    },
+    {
+     "points": 2,
+     "text": "For some areas"
+    },
+    {
+     "points": 1,
+     "text": "Rarely"
+    },
+    {
+     "points": 0,
+     "text": "Only the founder sees or understands them"
+    }
+   ]
+  },
+  {
+   "id": "IN-ADA",
+   "engine": "Intelligence",
+   "dimension": "Adaptability",
+   "question": "What happens to your reporting when you add a service or a new metric?",
+   "options": [
+    {
+     "points": 3,
+     "text": "It is added cleanly"
+    },
+    {
+     "points": 2,
+     "text": "It takes some rework"
+    },
+    {
+     "points": 1,
+     "text": "Reports break or go stale"
+    },
+    {
+     "points": 0,
+     "text": "There is no reporting to change"
+    }
+   ]
+  },
+  {
+   "id": "PE-REL",
+   "engine": "People",
+   "dimension": "Reliability",
+   "question": "Of your last several hires, how many are meeting expectations?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Nearly all"
+    },
+    {
+     "points": 2,
+     "text": "Most"
+    },
+    {
+     "points": 1,
+     "text": "About half"
+    },
+    {
+     "points": 0,
+     "text": "Few, or they have left"
+    }
+   ]
+  },
+  {
+   "id": "PE-EFF",
+   "engine": "People",
+   "dimension": "Efficiency",
+   "question": "How much leadership time goes to re-explaining how work is done?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Little; training and documents cover it"
+    },
+    {
+     "points": 2,
+     "text": "Some, mostly for new people"
+    },
+    {
+     "points": 1,
+     "text": "Several hours every week"
+    },
+    {
+     "points": 0,
+     "text": "It is a daily drain"
+    }
+   ]
+  },
+  {
+   "id": "PE-MEA",
+   "engine": "People",
+   "dimension": "Measurability",
+   "question": "Does each person know the two or three numbers that show they are doing well?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Yes, written and reviewed"
+    },
+    {
+     "points": 2,
+     "text": "Most roles do"
+    },
+    {
+     "points": 1,
+     "text": "Expectations are verbal and general"
+    },
+    {
+     "points": 0,
+     "text": "No"
+    }
+   ]
+  },
+  {
+   "id": "PE-TRA",
+   "engine": "People",
+   "dimension": "Transferability",
+   "question": "Who hires and onboards new team members?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Team leads, following a written process"
+    },
+    {
+     "points": 2,
+     "text": "Leads, with founder approval at key steps"
+    },
+    {
+     "points": 1,
+     "text": "The founder, with some help"
+    },
+    {
+     "points": 0,
+     "text": "The founder alone, improvised each time"
+    }
+   ]
+  },
+  {
+   "id": "PE-ADA",
+   "engine": "People",
+   "dimension": "Adaptability",
+   "question": "When you last changed a tool or a role, how did the team take it?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Planned, trained and adopted"
+    },
+    {
+     "points": 2,
+     "text": "Adopted after some friction"
+    },
+    {
+     "points": 1,
+     "text": "Partly adopted; old habits continue"
+    },
+    {
+     "points": 0,
+     "text": "It was abandoned"
+    }
+   ]
+  },
+  {
+   "id": "FI-REL",
+   "engine": "Financial",
+   "dimension": "Reliability",
+   "question": "How are invoices sent and collected?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Sent on schedule automatically; late ones are followed up by process"
+    },
+    {
+     "points": 2,
+     "text": "Sent on time; follow-up is manual"
+    },
+    {
+     "points": 1,
+     "text": "Often late, chased when cash is tight"
+    },
+    {
+     "points": 0,
+     "text": "Irregular; we are not sure what is owed"
+    }
+   ]
+  },
+  {
+   "id": "FI-EFF",
+   "engine": "Financial",
+   "dimension": "Efficiency",
+   "question": "How much manual work does it take to close a month?",
+   "options": [
+    {
+     "points": 3,
+     "text": "A few days or less, on a set checklist"
+    },
+    {
+     "points": 2,
+     "text": "One to two weeks"
+    },
+    {
+     "points": 1,
+     "text": "Three weeks or more"
+    },
+    {
+     "points": 0,
+     "text": "Books are not closed monthly"
+    }
+   ]
+  },
+  {
+   "id": "FI-MEA",
+   "engine": "Financial",
+   "dimension": "Measurability",
+   "question": "Do you know profit margin by client or service?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Yes, reviewed regularly"
+    },
+    {
+     "points": 2,
+     "text": "Estimated for the main ones"
+    },
+    {
+     "points": 1,
+     "text": "Only company-wide, after the fact"
+    },
+    {
+     "points": 0,
+     "text": "No"
+    }
+   ]
+  },
+  {
+   "id": "FI-TRA",
+   "engine": "Financial",
+   "dimension": "Transferability",
+   "question": "Could billing and cash review run for a month without the founder?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Yes, fully"
+    },
+    {
+     "points": 2,
+     "text": "Yes, with a few approvals"
+    },
+    {
+     "points": 1,
+     "text": "Only partly"
+    },
+    {
+     "points": 0,
+     "text": "No"
+    }
+   ]
+  },
+  {
+   "id": "FI-ADA",
+   "engine": "Financial",
+   "dimension": "Adaptability",
+   "question": "How far ahead can you see cash?",
+   "options": [
+    {
+     "points": 3,
+     "text": "13 weeks or more, updated weekly"
+    },
+    {
+     "points": 2,
+     "text": "About a month"
+    },
+    {
+     "points": 1,
+     "text": "Until the next payroll"
+    },
+    {
+     "points": 0,
+     "text": "We check the bank balance"
+    }
+   ]
+  },
+  {
+   "id": "CU-REL",
+   "engine": "Customer",
+   "dimension": "Reliability",
+   "question": "How do clients hear from you after kickoff?",
+   "options": [
+    {
+     "points": 3,
+     "text": "On a set schedule, whether or not something is wrong"
+    },
+    {
+     "points": 2,
+     "text": "Regularly for larger clients"
+    },
+    {
+     "points": 1,
+     "text": "Mostly when they ask"
+    },
+    {
+     "points": 0,
+     "text": "Only when there is a problem"
+    }
+   ]
+  },
+  {
+   "id": "CU-EFF",
+   "engine": "Customer",
+   "dimension": "Efficiency",
+   "question": "How are client questions and complaints handled?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Logged, owned and closed by the team"
+    },
+    {
+     "points": 2,
+     "text": "Handled well but tracked informally"
+    },
+    {
+     "points": 1,
+     "text": "Bounced between people"
+    },
+    {
+     "points": 0,
+     "text": "They go to the founder"
+    }
+   ]
+  },
+  {
+   "id": "CU-MEA",
+   "engine": "Customer",
+   "dimension": "Measurability",
+   "question": "Do you track retention, repeat business and satisfaction?",
+   "options": [
+    {
+     "points": 3,
+     "text": "All of them, reviewed on a schedule"
+    },
+    {
+     "points": 2,
+     "text": "One or two of them"
+    },
+    {
+     "points": 1,
+     "text": "Anecdotally"
+    },
+    {
+     "points": 0,
+     "text": "No"
+    }
+   ]
+  },
+  {
+   "id": "CU-TRA",
+   "engine": "Customer",
+   "dimension": "Transferability",
+   "question": "Who do clients call when something matters?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Their named team contact"
+    },
+    {
+     "points": 2,
+     "text": "The contact, with the founder for big issues"
+    },
+    {
+     "points": 1,
+     "text": "Usually the founder"
+    },
+    {
+     "points": 0,
+     "text": "Always the founder"
+    }
+   ]
+  },
+  {
+   "id": "CU-ADA",
+   "engine": "Customer",
+   "dimension": "Adaptability",
+   "question": "What happens to client feedback?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Collected on purpose and turned into changes"
+    },
+    {
+     "points": 2,
+     "text": "Acted on when it is loud"
+    },
+    {
+     "points": 1,
+     "text": "Heard, rarely acted on"
+    },
+    {
+     "points": 0,
+     "text": "Not collected"
+    }
+   ]
+  },
+  {
+   "id": "PR-REL",
+   "engine": "Product",
+   "dimension": "Reliability",
+   "question": "How consistently does your service deliver the result you sold?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Consistently, and we can show it"
+    },
+    {
+     "points": 2,
+     "text": "Usually"
+    },
+    {
+     "points": 1,
+     "text": "It varies by who does the work"
+    },
+    {
+     "points": 0,
+     "text": "We often fall short of what was sold"
+    }
+   ]
+  },
+  {
+   "id": "PR-EFF",
+   "engine": "Product",
+   "dimension": "Efficiency",
+   "question": "How much of each new sale is standard versus built from scratch?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Mostly standard packages"
+    },
+    {
+     "points": 2,
+     "text": "A standard base with regular customizing"
+    },
+    {
+     "points": 1,
+     "text": "Largely custom"
+    },
+    {
+     "points": 0,
+     "text": "Every job is designed from zero"
+    }
+   ]
+  },
+  {
+   "id": "PR-MEA",
+   "engine": "Product",
+   "dimension": "Measurability",
+   "question": "Do you know which offers make the most money with the fewest problems?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Yes, from tracked margin and issues"
+    },
+    {
+     "points": 2,
+     "text": "A fair idea"
+    },
+    {
+     "points": 1,
+     "text": "A guess"
+    },
+    {
+     "points": 0,
+     "text": "No"
+    }
+   ]
+  },
+  {
+   "id": "PR-TRA",
+   "engine": "Product",
+   "dimension": "Transferability",
+   "question": "Can the team scope and price a job without the founder?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Yes"
+    },
+    {
+     "points": 2,
+     "text": "For standard jobs"
+    },
+    {
+     "points": 1,
+     "text": "They draft; the founder rewrites"
+    },
+    {
+     "points": 0,
+     "text": "Only the founder can"
+    }
+   ]
+  },
+  {
+   "id": "PR-ADA",
+   "engine": "Product",
+   "dimension": "Adaptability",
+   "question": "How do improvements to your service actually ship?",
+   "options": [
+    {
+     "points": 3,
+     "text": "A regular review picks, tests and rolls them out"
+    },
+    {
+     "points": 2,
+     "text": "Changes happen when someone pushes"
+    },
+    {
+     "points": 1,
+     "text": "Ideas pile up unfinished"
+    },
+    {
+     "points": 0,
+     "text": "The service has not changed in a long time"
+    }
+   ]
+  },
+  {
+   "id": "LE-REL",
+   "engine": "Leadership",
+   "dimension": "Reliability",
+   "question": "How consistently are quarterly priorities set and finished?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Two or three are set and most get finished"
+    },
+    {
+     "points": 2,
+     "text": "Set, but roughly half slip"
+    },
+    {
+     "points": 1,
+     "text": "Many priorities, few finished"
+    },
+    {
+     "points": 0,
+     "text": "No set priorities"
+    }
+   ]
+  },
+  {
+   "id": "LE-EFF",
+   "engine": "Leadership",
+   "dimension": "Efficiency",
+   "question": "Do your recurring leadership meetings solve blockers?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Yes, short and end with owners and dates"
+    },
+    {
+     "points": 2,
+     "text": "Sometimes"
+    },
+    {
+     "points": 1,
+     "text": "Mostly status updates that repeat"
+    },
+    {
+     "points": 0,
+     "text": "We do not meet regularly"
+    }
+   ]
+  },
+  {
+   "id": "LE-MEA",
+   "engine": "Leadership",
+   "dimension": "Measurability",
+   "question": "How do you know whether the company is on plan?",
+   "options": [
+    {
+     "points": 3,
+     "text": "A written plan with measures, reviewed monthly"
+    },
+    {
+     "points": 2,
+     "text": "A few targets, checked occasionally"
+    },
+    {
+     "points": 1,
+     "text": "A general feel"
+    },
+    {
+     "points": 0,
+     "text": "There is no plan"
+    }
+   ]
+  },
+  {
+   "id": "LE-TRA",
+   "engine": "Leadership",
+   "dimension": "Transferability",
+   "question": "If the founder were unreachable for two weeks, what would happen to decisions?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Managers decide within written limits"
+    },
+    {
+     "points": 2,
+     "text": "Routine decisions continue; large ones wait"
+    },
+    {
+     "points": 1,
+     "text": "Most work waits"
+    },
+    {
+     "points": 0,
+     "text": "The business stalls"
+    }
+   ]
+  },
+  {
+   "id": "LE-ADA",
+   "engine": "Leadership",
+   "dimension": "Adaptability",
+   "question": "When conditions change, how does the plan change?",
+   "options": [
+    {
+     "points": 3,
+     "text": "Reviewed on a schedule and reassigned clearly"
+    },
+    {
+     "points": 2,
+     "text": "Adjusted, but communication lags"
+    },
+    {
+     "points": 1,
+     "text": "Changes abruptly and often"
+    },
+    {
+     "points": 0,
+     "text": "Nobody is sure what the plan is"
+    }
+   ]
+  }
+ ]
+}

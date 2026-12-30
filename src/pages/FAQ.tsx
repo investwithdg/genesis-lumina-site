@@ -31,7 +31,7 @@ const faqs = [
     q: "What is Audit by Lumina and how do I start?",
     a: (
       <>
-        Audit by Lumina ($297) is the entryway to Genesis Lumina — a self-serve 50-question diagnostic you complete in about 20 minutes. You receive an instant scored report across all five engine health dimensions, your weakest engine identified, and a clear recommended next step. <Link to="/field-guides/audit" className="text-primary hover:underline">Get Audit by Lumina →</Link>
+        Audit by Lumina ($297) is the entryway to Genesis Lumina — a self-serve 50-question diagnostic you complete in about 20 minutes. You see your scores across eight engines and five health dimensions as soon as you finish, and a written report with your primary constraint, a 90-day plan and a recommended next step follows by email. <Link to="/field-guides/audit" className="text-primary hover:underline">Get Audit by Lumina →</Link>
       </>
     ),
   },

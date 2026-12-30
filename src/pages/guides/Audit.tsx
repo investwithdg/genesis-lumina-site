@@ -37,12 +37,12 @@ const Audit = () => {
             </p>
 
             <p className="text-base text-white/65 max-w-2xl mb-8 leading-relaxed">
-              Every Genesis Lumina engagement starts here. Answer 50 clear questions in 20 minutes and receive an instant scored report across Reliability, Efficiency, Measurability, Transferability, and Adaptability — showing you exactly which part of your business is holding back the rest.
+              Every Genesis Lumina engagement starts here. Answer 50 clear questions in 20 minutes and see your scores across eight engines and five dimensions the moment you finish. A written report on your business follows by email, showing which part is holding back the rest and what to fix first.
             </p>
 
             <div className="flex items-center gap-4 mb-8">
               <p className="text-4xl font-medium text-white">$297</p>
-              <span className="text-xs uppercase tracking-widest text-emerald-300 font-mono">Instant Access · Automated Scorecard</span>
+              <span className="text-xs uppercase tracking-widest text-emerald-300 font-mono">Instant Scores · Written Report by Email</span>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-6">
@@ -76,24 +76,24 @@ const Audit = () => {
       <SectionDark className="px-8 py-24 md:py-32" motif="none">
         <div className="max-w-6xl mx-auto relative z-10">
           <h2 className="text-3xl md:text-4xl font-light mb-4 text-center text-white">What You'll <span className="font-medium">Get</span></h2>
-          <p className="text-lg text-white/60 text-center mb-12">A clear, objective read on your entire business — in under 30 minutes.</p>
+          <p className="text-lg text-white/60 text-center mb-12">A clear, objective read on your entire business — from about 20 minutes of your time.</p>
 
           <div className="grid md:grid-cols-2 gap-8">
             {[
               {
                 icon: ClipboardCheck,
                 title: "50-Question Diagnostic",
-                desc: "Straightforward, plain-English questions evaluating all five dimensions of business health."
+                desc: "Ten questions about your business and forty on how its eight engines run today."
               },
               {
                 icon: BarChart3,
-                title: "Instant Automated Scoring",
-                desc: "See your scores immediately the moment you finish — no waiting days for a deck."
+                title: "Instant Scores",
+                desc: "See your scores and heatmap the moment you finish — no waiting days for a deck."
               },
               {
                 icon: FileText,
-                title: "Printable PDF Scorecard",
-                desc: "A clean visual breakdown of your strengths and weakest constraint to share with your team."
+                title: "Designed PDF Report",
+                desc: "A written diagnosis, all eight engines and a 90-day plan, built from your answers with AI and emailed to you."
               },
               {
                 icon: Shield,
@@ -123,11 +123,11 @@ const Audit = () => {
 
           <div className="space-y-4">
             {[
-              "Data systems and clear leadership visibility",
-              "Documentation and repeatable playbooks",
-              "Transferability and independence from the founder",
-              "Team alignment and operational consistency",
-              "Resilience and ability to adapt as you grow"
+              "Reliability — does it deliver the same result every time?",
+              "Efficiency — how much effort and time does it waste?",
+              "Measurability — can you see how it is doing?",
+              "Transferability — does it run without the founder?",
+              "Adaptability — can it change and grow without breaking?"
             ].map((item, idx) => (
               <div key={idx} className="flex items-start gap-4 p-4 rounded-lg bg-white border border-foreground/10">
                 <CheckCircle className="w-5 h-5 text-[hsl(var(--waypoint-s3))] flex-shrink-0 mt-0.5" />

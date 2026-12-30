@@ -576,7 +576,7 @@ const StrategySession = () => {
                       </span>
                       <h4 className="font-medium text-lg text-foreground mb-1">Skip the Call · Run Audit Now</h4>
                       <p className="text-xs text-foreground/70 leading-relaxed mb-4">
-                        Get the exact same 50-question readiness read without scheduling or waiting. Instant automated scoring ($297).
+                        Get the exact same 50-question readiness read without scheduling or waiting. Instant scores, written report by email ($297).
                       </p>
                     </div>
                     <Button asChild variant="outline" size="lg" className="w-full border-foreground/20 hover:bg-neutral-50 text-foreground gap-2 text-sm font-medium">
