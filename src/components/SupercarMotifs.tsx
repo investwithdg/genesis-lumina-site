@@ -1,45 +1,40 @@
 /**
- * Supercar mascot library.
- * Side / Front / Rear are editorial line-art PNG silhouettes rendered with
- * `filter: invert(1)` so the dark strokes appear as white line-art on our
- * dark backgrounds, tinted through opacity classes.
- *
- * Chassis, Telemetry, Gauge and Badge remain vector for crispness at any size.
+ * Supercar & Engine visual motif library.
+ * Animated GIFs power the signature Hero Supercar Side, Engine Block, and Airflow surfaces;
+ * Front, Rear, and Wheel remain crisp studio stills.
  */
-import supercarSideImg from "@/assets/supercar-side.png";
+import supercarSideGif from "@/assets/supercar-side.gif";
 import supercarFrontImg from "@/assets/supercar-front.png";
 import supercarRearImg from "@/assets/supercar-rear.png";
-import motifEngineImg from "@/assets/motif-engine.png";
+import motifEngineGif from "@/assets/motif-engine.gif";
 import motifWheelImg from "@/assets/motif-wheel.png";
-import motifAirflowImg from "@/assets/motif-airflow.png";
-import motifTelemetryImg from "@/assets/motif-telemetry.png";
+import motifAirflowGif from "@/assets/motif-airflow.gif";
 
 interface MotifProps {
   className?: string;
   style?: React.CSSProperties;
 }
 
-/* Shared styling for photorealistic images to blend cleanly with dark surfaces. */
+/* Shared styling for dark studio assets to blend cleanly with dark surfaces. */
 const imageBlend: React.CSSProperties = {
   mixBlendMode: "lighten",
 };
 
 /* ─────────────────────────────────────────────────────────────
-   1. SIDE PROFILE — hero mascot
+   1. SIDE PROFILE — animated hero mascot (looping studio sweep)
    ───────────────────────────────────────────────────────────── */
 export const SupercarSide = ({ className, style }: MotifProps) => (
   <img
-    src={supercarSideImg}
+    src={supercarSideGif}
     alt=""
     aria-hidden
-    loading="lazy"
     className={className}
     style={{ ...imageBlend, ...style }}
   />
 );
 
 /* ─────────────────────────────────────────────────────────────
-   2. FRONT THREE-QUARTER
+   2. FRONT THREE-QUARTER — studio still
    ───────────────────────────────────────────────────────────── */
 export const SupercarFront = ({ className, style }: MotifProps) => (
   <img
@@ -53,7 +48,7 @@ export const SupercarFront = ({ className, style }: MotifProps) => (
 );
 
 /* ─────────────────────────────────────────────────────────────
-   3. REAR + EXHAUST STREAKS
+   3. REAR PROFILE — studio still
    ───────────────────────────────────────────────────────────── */
 export const SupercarRear = ({ className, style }: MotifProps) => (
   <img
@@ -67,8 +62,7 @@ export const SupercarRear = ({ className, style }: MotifProps) => (
 );
 
 /* ─────────────────────────────────────────────────────────────
-   4. MASCOT BADGE — tight wedge for chrome (nav, footer, sticky)
-      Kept as SVG so it stays crisp at 20-40px.
+   4. MASCOT BADGE — brand mark for chrome (nav, footer, sticky)
    ───────────────────────────────────────────────────────────── */
 export const SupercarBadge = ({ className, style }: MotifProps) => (
   <img
@@ -80,11 +74,11 @@ export const SupercarBadge = ({ className, style }: MotifProps) => (
 );
 
 /* ─────────────────────────────────────────────────────────────
-   5. ENGINE MOTIF (replaces Chassis Wireframe)
+   5. ENGINE MOTIF — animated looping studio rim-light
    ───────────────────────────────────────────────────────────── */
 export const EngineMotif = ({ className, style }: MotifProps) => (
   <img
-    src={motifEngineImg}
+    src={motifEngineGif}
     alt=""
     aria-hidden
     loading="lazy"
@@ -94,25 +88,11 @@ export const EngineMotif = ({ className, style }: MotifProps) => (
 );
 
 /* ─────────────────────────────────────────────────────────────
-   6. TELEMETRY MOTIF
-   ───────────────────────────────────────────────────────────── */
-export const TelemetryMotif = ({ className, style }: MotifProps) => (
-  <img
-    src={motifTelemetryImg}
-    alt=""
-    aria-hidden
-    loading="lazy"
-    className={className}
-    style={{ ...imageBlend, ...style }}
-  />
-);
-
-/* ─────────────────────────────────────────────────────────────
-   6b. AIRFLOW MOTIF
+   6. AIRFLOW MOTIF — animated wind-tunnel streamlines
    ───────────────────────────────────────────────────────────── */
 export const AirflowMotif = ({ className, style }: MotifProps) => (
   <img
-    src={motifAirflowImg}
+    src={motifAirflowGif}
     alt=""
     aria-hidden
     loading="lazy"
@@ -122,7 +102,7 @@ export const AirflowMotif = ({ className, style }: MotifProps) => (
 );
 
 /* ─────────────────────────────────────────────────────────────
-   6c. WHEEL MOTIF
+   7. WHEEL MOTIF — studio still
    ───────────────────────────────────────────────────────────── */
 export const WheelMotif = ({ className, style }: MotifProps) => (
   <img
@@ -136,7 +116,7 @@ export const WheelMotif = ({ className, style }: MotifProps) => (
 );
 
 /* ─────────────────────────────────────────────────────────────
-   7. GAUGE — analog dial for BPE metric surfaces
+   8. GAUGE — analog dial for BPE metric surfaces
    ───────────────────────────────────────────────────────────── */
 export const Gauge = ({
   value = 72,

@@ -204,13 +204,13 @@ const About = () => {
             Ready to find your <span className="font-semibold">weakest engine?</span>
           </h2>
           <p className="text-lg text-white/70 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Reserve a 45-minute working Strategy Session. We walk through your eight engine families, locate the constraint, and map the engineering fix. No fee — access confirmed by a short pre-session intake.
+            Start with Audit by Lumina ($297). Answer 50 clear questions in 20 minutes to score all five dimensions, locate your bottleneck, and see the smartest next step.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="text-base px-8 py-6 h-auto bg-white text-foreground hover:bg-white/90 rounded-md gap-2 label-mono">
-              <Link to="/strategy-session">
-                Reserve a Strategy Session
+              <Link to="/field-guides/audit">
+                Start Audit by Lumina — $297
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>

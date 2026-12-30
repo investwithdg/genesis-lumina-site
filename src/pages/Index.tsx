@@ -13,19 +13,18 @@ import OfferStackLadder from "@/components/OfferStackLadder";
 import ClientLogoCarousel from "@/components/ClientLogoCarousel";
 import ClientReviewsSection from "@/components/ClientReviewsSection";
 import { SupercarSide } from "@/components/SupercarMotifs";
-import { ArrowRight, Quote } from "lucide-react";
+import { ArrowRight, BarChart3, Quote } from "lucide-react";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-foreground text-white">
       <Navigation />
 
-      {/* Hero — the mascot enters */}
+      {/* Hero — animated supercar enters */}
       <SectionDark className="min-h-[92vh] flex items-center" motif="none" scrim={false}>
-        {/* Hero supercar — full background */}
         <SupercarSide
           className="absolute inset-0 w-full h-full object-cover supercar-enter pointer-events-none select-none"
-          style={{ opacity: 0.75 }}
+          style={{ opacity: 0.78 }}
         />
         {/* Subtle left-side scrim so headline stays legible */}
         <div
@@ -51,10 +50,10 @@ const Index = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <Button asChild size="lg" className="text-base px-8 py-6 h-auto bg-white text-foreground hover:bg-white/90 rounded-md gap-2 label-mono">
-              <Link to="/strategy-session">Strategy Session — No Fee<ArrowRight className="w-4 h-4" /></Link>
+              <Link to="/field-guides/audit">Start Audit by Lumina — $297<ArrowRight className="w-4 h-4" /></Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="text-base px-8 py-6 h-auto border-white/25 text-white bg-transparent hover:bg-white/10 rounded-md label-mono">
-              <Link to="/approach">Read the Doctrine</Link>
+              <Link to="/benchmark">Take the Operations Benchmark</Link>
             </Button>
           </div>
         </div>
@@ -97,7 +96,7 @@ const Index = () => {
         </div>
       </SectionDark>
 
-      {/* Engine Health — cream reveal (rare light break) */}
+      {/* Engine Health Dimensions — cream reveal */}
       <SectionLight className="px-4 md:px-8 py-24 md:py-32" muted>
         <div className="max-w-6xl mx-auto">
           <div className="mb-12 max-w-3xl">
@@ -109,27 +108,59 @@ const Index = () => {
               Every engine is scored on <span className="font-semibold">five dimensions.</span>
             </h2>
             <p className="text-lg text-foreground/60 max-w-2xl">
-              Engine health is not an opinion. It's a read on how the mechanism is currently operating — and where the next unit of engineering effort should go.
+              Engine health is not an opinion. Click any dimension below to see what healthy looks like — and where your next unit of effort should go.
             </p>
           </div>
           <EngineHealthBar />
+          <div className="mt-8">
+            <Button asChild variant="outline" className="border-foreground/20 text-foreground hover:bg-foreground/5 gap-2 rounded-md label-mono">
+              <Link to="/dimensions">Explore All 5 Dimensions <ArrowRight className="w-3.5 h-3.5" /></Link>
+            </Button>
+          </div>
         </div>
       </SectionLight>
 
-      {/* Offer Stack */}
-      <SectionDark className="px-4 md:px-8 py-24 md:py-32" collage="minimal">
+      {/* Standalone Operations Benchmark Callout */}
+      <SectionLight className="px-4 md:px-8 py-20 border-y border-foreground/10">
+        <div className="max-w-5xl mx-auto">
+          <div className="p-8 md:p-12 rounded-2xl bg-foreground text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-ember mb-4">
+                <BarChart3 className="w-4 h-4" />
+                2026 OPERATIONS BENCHMARK
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl font-light tracking-tight text-white mb-4">
+                How does your operation <span className="font-semibold">stack up against peers?</span>
+              </h2>
+              <p className="text-base text-white/70 leading-relaxed">
+                Take the 3-minute Operations Benchmark survey to see where hidden bottlenecks, manual handoffs, and founder drag are costing companies like yours the most margin.
+              </p>
+            </div>
+            <div className="shrink-0 w-full md:w-auto">
+              <Button asChild size="lg" className="w-full md:w-auto bg-white text-foreground hover:bg-white/90 px-8 py-6 h-auto gap-2 label-mono">
+                <Link to="/benchmark">
+                  Take the Benchmark
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </SectionLight>
+
+      {/* Offer Stack — Horizontal Scrollable Ladder */}
+      <SectionDark className="px-4 md:px-8 py-24 md:py-32" motif="none">
         <div className="max-w-6xl mx-auto relative z-10">
-          <div className="text-center mb-16 max-w-3xl mx-auto">
-            <div className="flex items-center justify-center gap-3 mb-4">
+          <div className="mb-12 max-w-3xl">
+            <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-6 bg-ember" />
               <span className="label-mono text-white/50">04 — HOW WE WORK WITH YOU</span>
-              <span className="h-px w-6 bg-ember" />
             </div>
             <h2 className="font-display text-4xl md:text-6xl font-light tracking-tight text-white mb-6 leading-[1.02]">
               The <span className="font-semibold">offer stack.</span>
             </h2>
             <p className="text-lg text-white/60">
-              A single ladder — from a free 30-minute call to a full network transformation. Every rung serves a specific stage of engine work.
+              Start with Audit by Lumina ($297) and move horizontally across the ladder as your business grows. Every rung serves a clear stage of engine work.
             </p>
           </div>
           <OfferStackLadder dark />
@@ -152,7 +183,7 @@ const Index = () => {
             <Link to="/case-studies/pst" className="edge-hover edge-green group block p-7 rounded-md bg-white/[0.03] border border-white/10 hover:bg-white/[0.06] transition-all relative">
               <p className="label-mono text-white/45 mb-3">PST · OPERATIONS ENGINE</p>
               <h3 className="font-display text-2xl font-medium text-white mb-3 tracking-tight">From Manual to Machine.</h3>
-              <p className="text-sm text-white/60 leading-relaxed mb-5">A webhook-native, 7-stage operational engine installed in a live logistics environment — architected, deployed, and transferred into team ownership.</p>
+              <p className="text-sm text-white/60 leading-relaxed mb-5">A 7-stage operational engine installed in a live logistics environment — architected, deployed, and transferred into full team ownership.</p>
               <span className="label-mono text-white flex items-center gap-2">Read installation <ArrowRight className="w-3.5 h-3.5" /></span>
             </Link>
             <Link to="/case-studies/optimist" className="edge-hover edge-blue group block p-7 rounded-md bg-white/[0.03] border border-white/10 hover:bg-white/[0.06] transition-all relative">
@@ -166,7 +197,7 @@ const Index = () => {
       </SectionDark>
 
       {/* Testimonial */}
-      <SectionDark className="px-4 md:px-8 py-16 md:py-24" collage="minimal">
+      <SectionDark className="px-4 md:px-8 py-16 md:py-24" motif="none">
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <Quote className="w-8 h-8 mx-auto mb-6 text-white/20" />
           <blockquote className="font-display text-2xl md:text-4xl font-light text-white leading-snug mb-6 tracking-tight">
@@ -179,7 +210,7 @@ const Index = () => {
         </div>
       </SectionDark>
 
-      {/* Logos — crisp white background to display client logos cleanly */}
+      {/* Logos — crisp white background to display partner logos cleanly */}
       <section className="bg-white py-14 px-8 border-y border-foreground/10">
         <div className="max-w-5xl mx-auto">
           <ClientLogoCarousel />
@@ -198,17 +229,17 @@ const Index = () => {
             <span className="h-px w-6 bg-ember" />
           </div>
           <h2 className="font-display text-4xl md:text-6xl font-light text-white mb-6 tracking-tight leading-[1.02]">
-            Start with a <span className="font-semibold">clear read.</span>
+            Start with <span className="font-semibold">Audit by Lumina.</span>
           </h2>
           <p className="text-lg text-white/65 mb-10">
-            Forty-five minutes. No fee. You leave with an engine health snapshot, the current constraint, and the honest next step — even if it isn't us.
+            Twenty minutes. Fifty questions. Leave with an objective score across all five dimensions, your weakest engine identified, and a clear roadmap for what to fix first.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-12">
             <Button asChild size="lg" className="text-base px-8 py-6 h-auto bg-white text-foreground hover:bg-white/90 rounded-md gap-2 label-mono">
-              <Link to="/strategy-session">Reserve a Strategy Session<ArrowRight className="w-4 h-4" /></Link>
+              <Link to="/field-guides/audit">Get Audit by Lumina — $297<ArrowRight className="w-4 h-4" /></Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="text-base px-8 py-6 h-auto border-white/25 text-white bg-transparent hover:bg-white/10 rounded-md label-mono">
-              <Link to="/field-guides">Field Guides</Link>
+              <Link to="/benchmark">Operations Benchmark</Link>
             </Button>
           </div>
           <NewsletterCTA dark compact />

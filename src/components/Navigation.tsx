@@ -9,7 +9,8 @@ const Navigation = () => {
   const location = useLocation();
 
   const offersLinks = [
-    { title: "Strategy Session — No Fee", path: "/strategy-session" },
+    { title: "Audit by Lumina — $297 Diagnostic", path: "/field-guides/audit" },
+    { title: "Field Guides — Analog & Harvest ($47)", path: "/field-guides" },
     { title: "Lumina Labs — Team Workshop", path: "/labs" },
     { title: "Lumina Compass — 4-Week Sprint", path: "/compass" },
     { title: "Lumina Ignite — Ongoing Partner", path: "/ignite" },
@@ -17,9 +18,9 @@ const Navigation = () => {
   ];
 
   const resourcesLinks = [
-    { title: "The Approach (BPE Doctrine)", path: "/approach" },
+    { title: "The Approach", path: "/approach" },
     { title: "Engine Library", path: "/engines" },
-    { title: "Operations Benchmark", path: "/benchmark" },
+    { title: "Engine Dimensions", path: "/dimensions" },
     { title: "Field Guides", path: "/field-guides" },
     { title: "Case Studies", path: "/case-studies" },
     { title: "Client Reviews & ROI", path: "/reviews" },
@@ -29,7 +30,9 @@ const Navigation = () => {
 
   const isCurrentPage = (p: string) => location.pathname === p;
   const isOffersActive = offersLinks.some((l) => location.pathname === l.path);
-  const isResourcesActive = resourcesLinks.some((l) => location.pathname === l.path);
+  const isResourcesActive = resourcesLinks.some((l) => location.pathname === l.path)
+    || location.pathname.startsWith("/engines/")
+    || location.pathname.startsWith("/dimensions/");
 
   const linkBase = "label-mono transition-colors";
   const activeUnderline =
@@ -49,7 +52,7 @@ const Navigation = () => {
             <span className="text-white">LUMINA</span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-7">
             <div className="relative group">
               <button
                 className={`${linkBase} flex items-center gap-1.5 ${
@@ -106,6 +109,19 @@ const Navigation = () => {
               </div>
             </div>
 
+            {/* Standalone Operations Benchmark Link (promoted out of Resources) */}
+            <Link
+              to="/benchmark"
+              className={`${linkBase} inline-flex items-center gap-2 px-3 py-1.5 rounded-md border transition-all ${
+                isCurrentPage("/benchmark")
+                  ? "border-ember/70 bg-ember/15 text-white"
+                  : "border-white/15 bg-white/[0.04] text-white/85 hover:border-ember/60 hover:text-white"
+              }`}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-ember" />
+              Ops Benchmark
+            </Link>
+
             <Link
               to="/about"
               className={`${linkBase} ${
@@ -116,7 +132,10 @@ const Navigation = () => {
             </Link>
 
             <Button asChild size="sm" className="gap-2 bg-white text-foreground hover:bg-white/90 rounded-md label-mono">
-              <Link to="/strategy-session">Strategy Session<ArrowRight className="w-3.5 h-3.5" /></Link>
+              <Link to="/field-guides/audit">
+                Audit by Lumina
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </Button>
           </div>
 
@@ -131,6 +150,20 @@ const Navigation = () => {
 
         {isMenuOpen && (
           <div className="md:hidden mt-4 pb-4 space-y-3 border-t border-white/10 pt-4">
+            <div className="pb-2">
+              <Link
+                to="/benchmark"
+                className="flex items-center justify-between px-3 py-3 min-h-[44px] text-sm font-medium rounded-md border border-ember/50 bg-ember/10 text-white"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <span className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-ember" />
+                  Take the Operations Benchmark
+                </span>
+                <ArrowRight className="w-4 h-4 text-ember" />
+              </Link>
+            </div>
+
             <div className="space-y-1">
               <div className="label-mono text-white/40 px-2">Offers</div>
               {offersLinks.map((link) => (
@@ -177,7 +210,10 @@ const Navigation = () => {
 
             <div className="pt-4">
               <Button asChild size="sm" className="w-full gap-2 bg-white text-foreground hover:bg-white/90 rounded-md">
-                <Link to="/strategy-session" onClick={() => setIsMenuOpen(false)}>Reserve a Strategy Session<ArrowRight className="w-4 h-4" /></Link>
+                <Link to="/field-guides/audit" onClick={() => setIsMenuOpen(false)}>
+                  Start Audit by Lumina ($297)
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </Button>
             </div>
           </div>

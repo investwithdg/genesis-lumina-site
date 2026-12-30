@@ -72,10 +72,10 @@ const Engines = () => {
             Not sure which engine to engineer first?
           </h2>
           <p className="text-lg text-white/70 mb-10">
-            That's what a Strategy Session is for. Forty-five minutes, five dimensions, one clear next step.
+            That's what Audit by Lumina ($297) is for. Twenty minutes, fifty questions across five dimensions, and one clear next step.
           </p>
           <Button asChild size="lg" className="text-lg px-8 py-6 h-auto bg-white !text-black hover:bg-white/90">
-            <Link to="/strategy-session" className="gap-2">Reserve a Strategy Session<ArrowRight className="w-5 h-5" /></Link>
+            <Link to="/field-guides/audit" className="gap-2">Start Audit by Lumina — $297<ArrowRight className="w-5 h-5" /></Link>
           </Button>
         </div>
       </SectionDark>

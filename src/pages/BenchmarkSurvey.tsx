@@ -27,7 +27,6 @@ import {
 } from "lucide-react";
 
 const NOTIFICATION_EMAIL = "info@wearegenesislumina.com";
-const CALENDAR_BOOKING_URL = "https://calendar.app.google/wPxj3Ct5uukBsjuc6";
 const BENCHMARK_STORAGE_KEY = "gl_benchmark_submission_v1";
 
 type Step = 1 | 2 | 3 | 4 | 5 | "completed";
@@ -748,41 +747,26 @@ const BenchmarkSurvey = () => {
                   </div>
                 )}
 
-                {/* Parallel Paths for High Intent VITOs */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-xl mx-auto mb-8 text-left">
-                  {/* Path 1: Live Briefing */}
-                  <div className="p-5 rounded-xl bg-emerald-50/60 border border-emerald-300 flex flex-col justify-between">
-                    <div>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-800 label-mono block mb-1">
-                        EXECUTIVE BRIEFING
-                      </span>
-                      <h4 className="font-medium text-base text-foreground mb-1">Discuss Results Live</h4>
-                      <p className="text-xs text-foreground/70 leading-relaxed mb-4">
-                        Schedule a 15-minute diagnostic walkthrough with Donovan Green to review your peer comparison.
-                      </p>
-                    </div>
-                    <Button asChild size="sm" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white gap-1 text-xs">
-                      <a href={CALENDAR_BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                        Select Calendar Slot <ExternalLink className="w-3.5 h-3.5 ml-1" />
-                      </a>
+                {/* Primary Next Step: Audit by Lumina ($297) */}
+                <div className="max-w-lg mx-auto mb-8 text-left p-6 rounded-xl bg-emerald-50/60 border border-emerald-300">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-800 label-mono block mb-1">
+                    RECOMMENDED NEXT STEP
+                  </span>
+                  <h4 className="font-medium text-lg text-foreground mb-1">
+                    Audit by Lumina — $297
+                  </h4>
+                  <p className="text-sm text-foreground/70 leading-relaxed mb-5">
+                    Ready to go deeper than a high-level benchmark? Complete our 50-question self-serve diagnostic in 20 minutes to get a scored breakdown across all five engine dimensions and see exactly what to fix first.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Button asChild size="sm" className="bg-foreground hover:bg-foreground/90 text-white gap-1.5 text-xs">
+                      <Link to="/field-guides/audit">
+                        Explore Audit by Lumina ($297)
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
                     </Button>
-                  </div>
-
-                  {/* Path 2: Full 50-Question Readiness Audit */}
-                  <div className="p-5 rounded-xl bg-white border border-foreground/15 flex flex-col justify-between">
-                    <div>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-700 label-mono block mb-1">
-                        DEEP DIAGNOSTIC
-                      </span>
-                      <h4 className="font-medium text-base text-foreground mb-1">50-Question Readiness Audit</h4>
-                      <p className="text-xs text-foreground/70 leading-relaxed mb-4">
-                        Perform a comprehensive self-serve read across all 5 organizational engine dimensions ($297).
-                      </p>
-                    </div>
-                    <Button asChild variant="outline" size="sm" className="w-full border-foreground/20 hover:bg-neutral-50 text-foreground gap-1 text-xs">
-                      <a href="https://buy.stripe.com/7sY4gzdtS3GygdX3kH1Fe0a" target="_blank" rel="noopener noreferrer">
-                        Run 50-Q Audit ($297) →
-                      </a>
+                    <Button asChild variant="outline" size="sm" className="border-foreground/20 hover:bg-white text-foreground text-xs">
+                      <Link to="/dimensions">Explore the 5 Dimensions</Link>
                     </Button>
                   </div>
                 </div>

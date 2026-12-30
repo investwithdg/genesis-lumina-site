@@ -295,7 +295,7 @@ const Quiz = () => {
 
               <div className="flex flex-col gap-4">
                 <BookCallButton size="lg" className="w-full bg-white !text-black hover:bg-white/90">
-                  Book Your Free Strategy Session
+                  Start Audit by Lumina — $297
                 </BookCallButton>
                 
                 <div className="flex flex-col sm:flex-row gap-4">

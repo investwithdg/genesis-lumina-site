@@ -21,7 +21,6 @@ const Footer = (_: FooterProps) => {
         style={{ opacity: 0.18 }}
       />
 
-
       <div className="max-w-6xl mx-auto relative on-motif">
         <div className="grid md:grid-cols-3 gap-10 mb-12">
           <div>
@@ -37,8 +36,8 @@ const Footer = (_: FooterProps) => {
           <div>
             <div className="label-mono text-white/40 mb-4">Offers</div>
             <div className="flex flex-col gap-2 text-sm">
-              <Link to="/strategy-session" className="text-white hover:text-ember transition-colors">Strategy Session</Link>
-              <Link to="/field-guides" className="text-white/70 hover:text-white transition-colors">Field Guides</Link>
+              <Link to="/field-guides/audit" className="text-white hover:text-ember transition-colors">Audit by Lumina ($297)</Link>
+              <Link to="/field-guides" className="text-white/70 hover:text-white transition-colors">Field Guides ($47 – $297)</Link>
               <Link to="/labs" className="text-white/70 hover:text-white transition-colors">Lumina Labs</Link>
               <Link to="/compass" className="text-white/70 hover:text-white transition-colors">Lumina Compass</Link>
               <Link to="/ignite" className="text-white/70 hover:text-white transition-colors">Lumina Ignite</Link>
@@ -49,8 +48,10 @@ const Footer = (_: FooterProps) => {
           <div>
             <div className="label-mono text-white/40 mb-4">Resources</div>
             <div className="flex flex-col gap-2 text-sm">
+              <Link to="/benchmark" className="text-white hover:text-ember transition-colors">Operations Benchmark</Link>
               <Link to="/approach" className="text-white/70 hover:text-white transition-colors">The Approach</Link>
               <Link to="/engines" className="text-white/70 hover:text-white transition-colors">Engine Library</Link>
+              <Link to="/dimensions" className="text-white/70 hover:text-white transition-colors">Engine Dimensions</Link>
               <Link to="/case-studies" className="text-white/70 hover:text-white transition-colors">Case Studies</Link>
               <Link to="/reviews" className="text-white/70 hover:text-white transition-colors">Client Reviews &amp; ROI</Link>
               <Link to="/about" className="text-white/70 hover:text-white transition-colors">About</Link>

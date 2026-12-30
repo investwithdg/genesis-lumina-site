@@ -317,8 +317,8 @@ export default function ProposalApprove() {
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <Button asChild className="bg-white !text-black hover:bg-white/90">
-                      <Link to="/strategy-session">
-                        Strategy Session
+                      <Link to="/field-guides/audit">
+                        Audit by Lumina ($297)
                         <ArrowRight className="w-4 h-4 ml-1.5" />
                       </Link>
                     </Button>

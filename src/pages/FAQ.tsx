@@ -28,10 +28,10 @@ const faqs = [
     a: <>A repeatable mechanism that transforms organizational potential into measurable business value. Sales is an engine. Hiring is an engine. Client Delivery is an engine. Every meaningful outcome your business produces flows through one.</>,
   },
   {
-    q: "What is a Strategy Session and how do I book it?",
+    q: "What is Audit by Lumina and how do I start?",
     a: (
       <>
-        The Strategy Session is a no-fee, 45-minute live diagnostic session — the entry point to Genesis Lumina. You leave with an engine health snapshot, your weakest critical engine identified, and a recommended next step. There's no payment, but your slot is confirmed by completing a short doctrine video and intake within 24 hours of booking — miss that window and the slot releases automatically. <Link to="/strategy-session" className="text-primary hover:underline">Reserve a Strategy Session →</Link>
+        Audit by Lumina ($297) is the entryway to Genesis Lumina — a self-serve 50-question diagnostic you complete in about 20 minutes. You receive an instant scored report across all five engine health dimensions, your weakest engine identified, and a clear recommended next step. <Link to="/field-guides/audit" className="text-primary hover:underline">Get Audit by Lumina →</Link>
       </>
     ),
   },
@@ -71,7 +71,7 @@ const faqs = [
     q: "What are the Field Guides?",
     a: (
       <>
-        Self-serve BPE literacy — $47 – $297. The doctrine in your hands: engine families, health criteria, force multiplier principles. <Link to="/field-guides" className="text-primary hover:underline">Browse the guides →</Link>
+        Self-serve BPE playbooks and diagnostics: <strong>Analog ($47)</strong>, <strong>Harvest ($47)</strong>, and <strong>Audit by Lumina ($297)</strong>. <Link to="/field-guides" className="text-primary hover:underline">Browse the guides →</Link>
       </>
     ),
   },
@@ -79,7 +79,7 @@ const faqs = [
     q: "Which offer is right for me?",
     a: (
       <>
-        Start with a Strategy Session. There's no fee, it's forty-five minutes, and it produces an honest routing — including "none of the above" if that's the accurate answer. Most operators discover they need Compass or Ignite, but a meaningful minority leave with a Field Guide and a to-do list they can run themselves.
+        Start with Audit by Lumina ($297). It takes twenty minutes, scores your business objectively across all five dimensions, and shows you whether your smartest next move is a Field Guide, Labs, Compass, Ignite, or S³.
       </>
     ),
   },
@@ -131,11 +131,11 @@ const FAQ = () => {
             Still have <span className="font-medium">questions</span>?
           </h2>
           <p className="text-lg text-white/70 mb-8">
-            Reserve a Strategy Session. Ask them live.
+            Start with Audit by Lumina ($297) to score your business in 20 minutes and see your clearest next step.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Button asChild size="lg" className="text-lg px-8 py-6 h-auto bg-white !text-black hover:bg-white/90">
-              <Link to="/strategy-session" className="gap-2">Reserve a Strategy Session<ArrowRight className="w-5 h-5" /></Link>
+              <Link to="/field-guides/audit" className="gap-2">Start Audit by Lumina — $297<ArrowRight className="w-5 h-5" /></Link>
             </Button>
           </div>
           <NewsletterCTA dark compact />

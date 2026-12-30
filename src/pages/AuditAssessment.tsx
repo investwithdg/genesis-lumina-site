@@ -471,13 +471,13 @@ const AuditAssessment = () => {
               {scoreBand.recommendation}
             </h3>
             <p className="text-white/70 print:text-neutral-700 leading-relaxed mb-6 text-sm md:text-base">
-              You now have your quantitative baseline. The next step is a 45-minute working diagnostic session to map your weakest critical engine into an actionable operational roadmap.
+              You now have your objective baseline across all five dimensions. Print your PDF scorecard above and explore your recommended engagement tier below, or send your report directly to our team to review next steps.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 print:hidden">
               <Button asChild size="lg" className="bg-white text-black hover:bg-white/90">
-                <Link to="/strategy-session" className="gap-2">
-                  Book Strategy Session to Review Audit
+                <Link to={scoreBand.ctaPath} className="gap-2">
+                  {scoreBand.ctaText}
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </Button>
@@ -487,7 +487,9 @@ const AuditAssessment = () => {
                 size="lg"
                 className="border-white/20 text-white bg-transparent hover:bg-white/10"
               >
-                <Link to={scoreBand.ctaPath}>{scoreBand.ctaText}</Link>
+                <a href="mailto:info@wearegenesislumina.com?subject=Completed%20Audit%20by%20Lumina%20%E2%80%94%20Next%20Steps">
+                  Send Scorecard to Genesis Lumina
+                </a>
               </Button>
             </div>
           </div>

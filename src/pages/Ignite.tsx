@@ -147,8 +147,8 @@ const Ignite = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
             <Button asChild size="lg" className="text-base px-8 py-6 h-auto bg-white !text-black hover:bg-white/90 font-medium">
-              <Link to="/strategy-session" className="gap-2">
-                Qualify for Ignite via Strategy Session
+              <Link to="/field-guides/audit" className="gap-2">
+                Start with Audit by Lumina ($297)
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>
@@ -445,19 +445,20 @@ const Ignite = () => {
                       : "bg-foreground text-white hover:bg-foreground/90"
                   }`}
                 >
-                  <Link to="/strategy-session">Inquire for {t.name} →</Link>
+                  <Link to="/field-guides/audit">Start Audit for {t.name} →</Link>
                 </Button>
               </div>
             ))}
           </div>
 
-          <div className="p-6 md:p-8 rounded-2xl bg-white border border-foreground/15 max-w-3xl mx-auto text-center">
-            <h4 className="text-lg font-medium text-foreground mb-2">
-              Cost Comparison: Fractional Architecture vs. Full-Time C-Suite
-            </h4>
-            <p className="text-xs md:text-sm text-foreground/65 leading-relaxed">
-              A full-time Chief Operating Officer or VP of Systems runs $275,000–$350,000/year plus equity and benefits. Lumina Ignite delivers dedicated enterprise architecture, monthly build specifications, and live operational steering for a fraction of that cost — with zero payroll overhead.
-            </p>
+          <div className="text-center">
+            <Link
+              to="/approach#cost-comparison"
+              className="inline-flex items-center gap-2 text-sm font-medium text-foreground/70 hover:text-foreground underline underline-offset-4"
+            >
+              See how Ignite compares against hiring full-time or renting an agency
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </SectionLight>
@@ -469,12 +470,12 @@ const Ignite = () => {
             Grow the tree. <span className="font-medium">Harvest the compound.</span>
           </h2>
           <p className="text-base md:text-lg text-white/70 mb-10 leading-relaxed">
-            Most Ignite engagements begin after an initial 45-minute working diagnostic. We identify your primary constraining engine, score your readiness, and map your 90-day architecture plan.
+            Every Ignite engagement starts with Audit by Lumina ($297). You complete the 50-question diagnostic, isolate your weakest engine, and we map your 90-day architecture plan from real scores.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="text-base px-8 py-6 h-auto bg-white !text-black hover:bg-white/90 font-medium">
-              <Link to="/strategy-session" className="gap-2">
-                Reserve a Strategy Session
+              <Link to="/field-guides/audit" className="gap-2">
+                Start Audit by Lumina ($297)
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>

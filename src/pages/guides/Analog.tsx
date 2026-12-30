@@ -2,10 +2,10 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
-import BookCallButton from "@/components/BookCallButton";
 import SectionDark from "@/components/SectionDark";
 import SectionLight from "@/components/SectionLight";
 import Footer from "@/components/Footer";
+import MobileStickyBar from "@/components/MobileStickyBar";
 import NewsletterCTA from "@/components/NewsletterCTA";
 import { MapPin, Lightbulb, Target, CheckCircle, ArrowRight, Brain, ShieldCheck } from "lucide-react";
 
@@ -47,9 +47,9 @@ const Analog = () => {
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </a>
               </Button>
-              <BookCallButton size="lg" className="text-lg px-8 py-6 h-auto border border-white/30 text-white bg-transparent hover:bg-white/10">
-                Book a Strategy Session
-              </BookCallButton>
+              <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6 h-auto border border-white/30 text-white bg-transparent hover:bg-white/10">
+                <Link to="/field-guides/audit">Explore Audit by Lumina — $297</Link>
+              </Button>
             </div>
           </div>
         </div>
@@ -152,9 +152,9 @@ const Analog = () => {
                 <ArrowRight className="w-4 h-4 ml-2" />
               </a>
             </Button>
-            <BookCallButton variant="outline" size="lg" className="text-lg px-8 py-6 h-auto">
-              Book a Strategy Session
-            </BookCallButton>
+            <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6 h-auto">
+              <Link to="/field-guides/audit">Explore Audit by Lumina — $297</Link>
+            </Button>
           </div>
 
           <div className="inline-flex items-center gap-2 text-sm text-foreground/60 mb-12">
@@ -174,6 +174,7 @@ const Analog = () => {
 
       {/* Footer */}
       <Footer />
+      <MobileStickyBar />
     </div>
   );
 };

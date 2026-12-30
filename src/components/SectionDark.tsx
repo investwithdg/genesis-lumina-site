@@ -5,7 +5,6 @@ import {
   SupercarFront,
   SupercarRear,
   EngineMotif,
-  TelemetryMotif,
   AirflowMotif,
   WheelMotif,
 } from "@/components/SupercarMotifs";
@@ -43,7 +42,7 @@ const legacyMap = (
   if (collage === "hero") return "supercar-side";
   if (collage === "geometric") return "chassis";
   if (collage === "streak") return "streaks";
-  if (collage === "minimal") return "telemetry";
+  if (collage === "minimal") return "none";
   if (withParticles && withShapes) return "supercar-side";
   if (withShapes) return "chassis";
   if (withParticles) return "streaks";
@@ -60,7 +59,8 @@ const SectionDark = ({
   grid = false,
   scrim = true,
 }: SectionDarkProps) => {
-  const resolved: Motif = motif ?? legacyMap(collage, withParticles, withShapes);
+  const raw: Motif = motif ?? legacyMap(collage, withParticles, withShapes);
+  const resolved: Motif = raw === "telemetry" ? "none" : raw;
 
   return (
     <section
@@ -119,36 +119,22 @@ const SectionDark = ({
               />
             )}
 
-            {resolved === "telemetry" && (
-              <TelemetryMotif 
-                className="absolute select-none" 
-                style={{
-                  left: "50%",
-                  top: "50%",
-                  width: "100%",
-                  minWidth: "1200px",
-                  transform: "translate(-50%, -50%)",
-                  opacity: 0.8,
-                }} 
-              />
-            )}
-
             {resolved === "streaks" && (
-              <AirflowMotif 
-                className="absolute select-none" 
+              <AirflowMotif
+                className="absolute select-none"
                 style={{
                   left: "-5%",
                   bottom: "-10%",
                   width: "110%",
                   maxWidth: "1400px",
                   opacity: 0.85,
-                }} 
+                }}
               />
             )}
 
             {resolved === "schematic" && (
-              <WheelMotif 
-                className="absolute select-none" 
+              <WheelMotif
+                className="absolute select-none"
                 style={{
                   right: "-10%",
                   top: "50%",
@@ -156,7 +142,7 @@ const SectionDark = ({
                   maxWidth: "900px",
                   transform: "translateY(-50%)",
                   opacity: 0.75,
-                }} 
+                }}
               />
             )}
           </div>

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
 import SectionDark from "@/components/SectionDark";
 import SectionLight from "@/components/SectionLight";
@@ -22,15 +21,11 @@ import {
   Heart,
   Package,
   Compass,
-  AlertTriangle,
   CheckCircle2,
-  Sliders,
-  Sparkles,
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
 
-// Map string icon names to Lucide icon components
 const ICONS: Record<string, React.ElementType> = {
   TrendingUp,
   Cog,
@@ -44,7 +39,7 @@ const ICONS: Record<string, React.ElementType> = {
 
 export default function EngineFamilyDetail() {
   const { familySlug } = useParams<{ familySlug: string }>();
-  const [isScorecardOpen, setIsScorecardOpen] = useState(false);
+  const [showRubric, setShowRubric] = useState(false);
 
   if (!familySlug) {
     return <Navigate to="/engines" replace />;
@@ -58,7 +53,6 @@ export default function EngineFamilyDetail() {
 
   const IconComponent = ICONS[family.iconName] || Cog;
 
-  // Determine prev and next family for carousel navigation
   const currentIndex = ALL_ENGINE_FAMILIES.findIndex((f) => f.slug === family.slug);
   const prevFamily =
     currentIndex > 0
@@ -69,431 +63,293 @@ export default function EngineFamilyDetail() {
       ? ALL_ENGINE_FAMILIES[currentIndex + 1]
       : ALL_ENGINE_FAMILIES[0];
 
-  const scrollToInstall = () => {
-    const el = document.getElementById("install-engines");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <div className="min-h-screen bg-white text-foreground">
       <Navigation />
 
-      {/* Hero Section — Sleek Telemetry Motif */}
-      <SectionDark className="pt-28 md:pt-36 pb-16 md:pb-20" motif="chassis">
-        <div className="max-w-5xl mx-auto px-6 relative z-10">
-          {/* Breadcrumb navigation */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-8">
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="gap-2 border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"
-            >
-              <Link to="/engines" aria-label="Back to the Engine Room">
-                <ArrowLeft className="w-3.5 h-3.5" />
-                Back to Engine Room
-              </Link>
-            </Button>
-            <span className="text-xs font-mono text-ember font-semibold tracking-wider uppercase">
-              Family {family.number} of 08 · {family.name}
+      {/* Hero — Clean Editorial Style matching Compass, Labs & Engines */}
+      <SectionDark className="min-h-[55vh] flex items-center" motif="chassis">
+        <div className="px-8 py-32 md:py-40 max-w-5xl mx-auto relative z-10 w-full">
+          <Link
+            to="/engines"
+            className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors mb-8"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Engine Library
+          </Link>
+
+          <div className="flex items-center gap-3 mb-6">
+            <IconComponent className="w-5 h-5 text-white/70" />
+            <span className="text-xs tracking-[0.2em] font-semibold text-white/55 uppercase">
+              ENGINE FAMILY {family.number} OF 08
             </span>
           </div>
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 md:w-16 md:h-16 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-ember shadow-lg">
-                <IconComponent className="w-7 h-7 md:w-8 md:h-8" />
-              </div>
-              <div>
-                <span className="text-[11px] font-mono tracking-widest text-white/50 uppercase block">
-                  BPE Engine Family {family.number}
-                </span>
-                <h1 className="text-3xl md:text-5xl font-light tracking-tight text-white leading-tight">
-                  {family.name}
-                </h1>
-              </div>
-            </div>
+          <h1 className="text-5xl md:text-7xl font-light tracking-tight text-white mb-6">
+            The <span className="font-medium">{family.name}</span> engine.
+          </h1>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-white/70 self-start md:self-auto">
-              <Sparkles className="w-3.5 h-3.5 text-ember" />
-              Repeatable · Measurable · Transferable
-            </div>
-          </div>
-
-          <p className="text-lg md:text-2xl text-white/80 max-w-3xl leading-relaxed mb-8 font-light">
+          <p className="text-xl text-white/75 max-w-3xl leading-relaxed mb-10">
             {family.tagline}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button asChild size="lg" className="bg-white !text-black hover:bg-white/90 gap-2 font-medium">
-              <Link to="/strategy-session">
-                Diagnose This Engine
+            <Button asChild size="lg" className="text-base px-8 py-6 h-auto bg-white !text-black hover:bg-white/90">
+              <Link to="/field-guides/audit" className="gap-2">
+                Score This Engine with Audit by Lumina ($297)
                 <ArrowRight className="w-4 h-4" />
               </Link>
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={scrollToInstall}
-              className="border-white/20 text-white hover:bg-white/10 gap-2"
-            >
-              See What We Install
-              <Sliders className="w-4 h-4 text-ember" />
             </Button>
           </div>
         </div>
       </SectionDark>
 
-      {/* SECTION 1: THE MECHANISM & WHAT IT GOVERNS */}
-      <SectionLight className="px-6 md:px-8 py-16 md:py-20 border-b border-foreground/10">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
-            <div className="md:col-span-5">
-              <div className="text-xs font-mono text-ember font-semibold tracking-wider uppercase mb-2">
-                01 // THE MECHANISM
-              </div>
-              <h2 className="text-2xl md:text-3xl font-light text-foreground mb-4 leading-snug">
-                What the {family.name} Governs.
-              </h2>
-              <p className="text-sm text-foreground/70 leading-relaxed mb-6">
-                In Business Performance Engineering doctrine, an engine is not a software tool or an organizational chart box. It is a repeatable, closed-loop mechanism that turns operational inputs into predictable business outputs.
-              </p>
+      {/* What This Engine Covers */}
+      <SectionLight className="px-8 py-24">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-light mb-6 tracking-tight">
+            What it covers.
+          </h2>
+          <p className="text-lg text-foreground/70 leading-relaxed mb-8">
+            {family.plainSummary}
+          </p>
 
-              <div className="p-4 rounded-lg bg-foreground text-white">
-                <div className="text-[11px] font-mono text-ember uppercase mb-1.5">
-                  Governing Principle
-                </div>
-                <p className="text-xs text-white/85 leading-relaxed italic">
-                  &ldquo;{family.governingThesis}&rdquo;
-                </p>
-              </div>
-            </div>
-
-            <div className="md:col-span-7">
-              <div className="text-xs font-mono text-foreground/50 uppercase mb-3">
-                Operational Scope &amp; Responsibilities
-              </div>
-              <div className="grid sm:grid-cols-2 gap-2.5">
-                {family.whatItGoverns.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-start gap-2.5 p-3 rounded-lg border border-foreground/10 bg-neutral-50/60"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-foreground leading-snug">
-                      {item}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </SectionLight>
-
-      {/* SECTION 2: THE FRICTION VS. THE ENGINEERED FIX (CONSOLIDATED 2-COLUMN VIEW) */}
-      <SectionLight className="px-6 md:px-8 py-16 md:py-20" muted>
-        <div className="max-w-5xl mx-auto">
-          <div className="mb-10">
-            <div className="text-xs font-mono text-ember font-semibold tracking-wider uppercase mb-2">
-              02 // FRICTION VS. THE ENGINEERED FIX
-            </div>
-            <h2 className="text-2xl md:text-4xl font-light tracking-tight text-foreground">
-              Where Horsepower Bleeds — and What We Install.
-            </h2>
-            <p className="text-sm text-foreground/60 max-w-2xl mt-2">
-              How to identify if your {family.name} is bounding performance, and the production-grade sub-engines we install to restore throughput.
+          <div className="p-6 rounded-xl bg-neutral-50 border border-foreground/10 mb-10">
+            <p className="text-lg text-foreground/85 leading-relaxed">
+              {family.governingThesis}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* COLUMN 1: WHERE HORSEPOWER BLEEDS (WARNING SIGNS) */}
-            <div className="space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-foreground/15">
-                <div className="w-6 h-6 rounded bg-red-100 text-red-700 flex items-center justify-center shrink-0">
-                  <AlertTriangle className="w-3.5 h-3.5" />
-                </div>
-                <h3 className="text-base font-semibold text-foreground uppercase tracking-tight text-xs font-mono">
-                  Primary Failure Modes &amp; Drag
-                </h3>
+          <h3 className="text-2xl font-light mb-6">What lives inside {family.name}</h3>
+          <div className="grid md:grid-cols-2 gap-4">
+            {family.whatItGoverns.map((item) => (
+              <div
+                key={item}
+                className="flex items-start gap-3 p-4 rounded-lg bg-white border border-foreground/10"
+              >
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                <p className="text-sm text-foreground/80 leading-relaxed">{item}</p>
               </div>
-
-              {family.warningSigns.map((sign, idx) => (
-                <div
-                  key={idx}
-                  className="p-4 rounded-xl border border-red-200/70 bg-white shadow-sm space-y-1.5"
-                >
-                  <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-red-700 font-semibold uppercase">
-                      Warning Sign 0{idx + 1}
-                    </span>
-                    <span className="text-foreground/40">Symptom</span>
-                  </div>
-                  <h4 className="text-sm font-semibold text-foreground leading-snug">
-                    {sign.symptom}
-                  </h4>
-                  <p className="text-xs text-foreground/70 leading-relaxed pt-1 border-t border-foreground/5">
-                    {sign.impact}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* COLUMN 2: THE ENGINEERED FIX (PRODUCTION SUB-ENGINES) */}
-            <div className="space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-foreground/15">
-                <div className="w-6 h-6 rounded bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                </div>
-                <h3 className="text-base font-semibold text-foreground uppercase tracking-tight text-xs font-mono">
-                  Engineered Sub-Engines We Install
-                </h3>
-              </div>
-
-              {family.subEngines.map((sub, idx) => (
-                <div
-                  key={idx}
-                  className="p-4 rounded-xl border border-foreground/15 bg-white shadow-sm space-y-2.5"
-                >
-                  <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-ember font-semibold uppercase">
-                      SUB-ENGINE 0{idx + 1}
-                    </span>
-                    <span className="text-foreground/50">{sub.tagline}</span>
-                  </div>
-                  <div>
-                    <h4 className="text-base font-semibold text-foreground leading-snug">
-                      {sub.name}
-                    </h4>
-                    <p className="text-xs text-foreground/70 leading-relaxed mt-1">
-                      {sub.description}
-                    </p>
-                  </div>
-                  <div className="pt-2 border-t border-foreground/10 flex flex-col gap-1.5 text-xs">
-                    <div className="text-[11px] font-mono text-foreground/60">
-                      <strong className="text-foreground">Mechanism:</strong> {sub.mechanism}
-                    </div>
-                    <div className="px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200 text-[11px] font-mono text-emerald-800">
-                      <strong>Measured ROI:</strong> {sub.impactMetric}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       </SectionLight>
 
-      {/* SECTION 3: PROGRESSIVE DISCLOSURE TELEMETRY SCORECARD */}
-      <SectionLight className="px-6 md:px-8 py-16 md:py-20 border-b border-foreground/10">
+      {/* Signs It Needs Attention */}
+      <SectionLight className="px-8 py-24" muted>
         <div className="max-w-5xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-            <div>
-              <div className="text-xs font-mono text-ember font-semibold tracking-wider uppercase mb-2">
-                03 // THE TELEMETRY SCORECARD
-              </div>
-              <h2 className="text-2xl md:text-3xl font-light tracking-tight text-foreground">
-                The 5 Dimensions of {family.name} Health.
-              </h2>
-              <p className="text-sm text-foreground/60 max-w-xl mt-1">
-                Every engine is audited against five objective axes to determine whether it is compounding value or leaking margin.
-              </p>
-            </div>
+          <h2 className="text-3xl md:text-4xl font-light mb-4 tracking-tight">
+            Common signs it's holding you back.
+          </h2>
+          <p className="text-lg text-foreground/60 mb-10 max-w-3xl">
+            If any of these sound familiar, your {family.name} engine may be the bottleneck slowing down the rest of your business.
+          </p>
 
-            <Button
-              variant="outline"
-              onClick={() => setIsScorecardOpen(!isScorecardOpen)}
-              className="gap-2 text-xs font-mono border-foreground/20 self-start md:self-auto shrink-0"
-            >
-              {isScorecardOpen ? (
-                <>
-                  Collapse Diagnostic Rubric
-                  <ChevronUp className="w-3.5 h-3.5" />
-                </>
-              ) : (
-                <>
-                  Inspect Full 5-Dimension Rubric
-                  <ChevronDown className="w-3.5 h-3.5" />
-                </>
-              )}
-            </Button>
-          </div>
-
-          {/* Clean 5-dimension summary bar (always visible) */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 p-4 rounded-xl bg-neutral-50 border border-foreground/10 mb-6">
-            {family.dimensions.map((dim, idx) => (
-              <div key={dim.dimension} className="text-center p-2">
-                <span className="text-[10px] font-mono text-foreground/40 block mb-0.5">
-                  DIMENSION 0{idx + 1}
-                </span>
-                <span className="text-xs font-semibold text-foreground block">
-                  {dim.dimension}
-                </span>
+          <div className="grid md:grid-cols-2 gap-5">
+            {family.warningSigns.map((sign) => (
+              <div
+                key={sign.symptom}
+                className="p-6 rounded-xl border border-foreground/10 bg-white"
+              >
+                <h3 className="font-medium text-lg mb-2 text-foreground">
+                  {sign.symptom}
+                </h3>
+                <p className="text-sm text-foreground/65 leading-relaxed">
+                  {sign.impact}
+                </p>
               </div>
             ))}
           </div>
+        </div>
+      </SectionLight>
 
-          {/* Collapsible deep rubric */}
-          {isScorecardOpen && (
-            <div className="space-y-4 animate-in fade-in-50 duration-200">
+      {/* What We Build & Improve */}
+      <SectionLight className="px-8 py-24">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-light mb-4 tracking-tight">
+            What a healthy {family.name} engine looks like.
+          </h2>
+          <p className="text-lg text-foreground/60 mb-10 max-w-3xl">
+            Three practical systems we help install so your team can run this part of the business reliably on their own.
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-5">
+            {family.subEngines.map((sub) => (
+              <div
+                key={sub.name}
+                className="p-6 rounded-xl border border-foreground/10 bg-white flex flex-col justify-between"
+              >
+                <div>
+                  <div className="font-medium text-lg mb-1">{sub.name}</div>
+                  <div className="text-sm text-foreground/50 italic mb-4">{sub.tagline}</div>
+                  <p className="text-sm text-foreground/70 leading-relaxed mb-6">
+                    {sub.description}
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-foreground/10">
+                  <p className="text-xs text-foreground/60 leading-relaxed">
+                    <span className="font-medium text-foreground">Result: </span>
+                    {sub.impactMetric}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </SectionLight>
+
+      {/* Five Dimensions Health Check */}
+      <SectionLight className="px-8 py-24" muted>
+        <div className="max-w-5xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-light mb-3 tracking-tight">
+                How we score {family.name} health.
+              </h2>
+              <p className="text-lg text-foreground/60 max-w-2xl">
+                Every engine is measured on the same five plain-English dimensions. Click any dimension to see how it works, or expand the full comparison below.
+              </p>
+            </div>
+            <Button
+              variant="outline"
+              onClick={() => setShowRubric(!showRubric)}
+              className="gap-2 self-start md:self-auto shrink-0"
+            >
+              {showRubric ? "Hide healthy vs. broken examples" : "See healthy vs. broken examples"}
+              {showRubric ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-8">
+            {family.dimensions.map((dim, idx) => (
+              <Link
+                key={dim.dimension}
+                to={`/dimensions/${dim.slug}`}
+                className="edge-hover edge-green p-5 rounded-lg border border-foreground/10 bg-white hover:border-foreground/30 transition-all block"
+              >
+                <div className="text-xs font-mono text-foreground/40 mb-2">0{idx + 1} / 05</div>
+                <div className="font-medium text-foreground mb-1">{dim.dimension}</div>
+                <div className="text-xs text-foreground/55 inline-flex items-center gap-1">
+                  Learn more <ArrowRight className="w-3 h-3" />
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {showRubric && (
+            <div className="space-y-4">
               {family.dimensions.map((dim) => (
-                <Card key={dim.dimension} className="p-4 md:p-5 border border-foreground/15 bg-white shadow-sm">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                    <h4 className="text-sm font-semibold text-foreground">{dim.dimension}</h4>
-                    <span className="text-xs font-mono text-foreground/50 italic">
-                      &ldquo;{dim.question}&rdquo;
-                    </span>
+                <div
+                  key={dim.dimension}
+                  className="p-6 rounded-xl border border-foreground/10 bg-white"
+                >
+                  <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-2 mb-4">
+                    <Link
+                      to={`/dimensions/${dim.slug}`}
+                      className="text-lg font-medium hover:underline"
+                    >
+                      {dim.dimension}
+                    </Link>
+                    <span className="text-sm text-foreground/55 italic">{dim.question}</span>
                   </div>
-
-                  <div className="grid md:grid-cols-2 gap-3 pt-2 border-t border-foreground/10 text-xs">
-                    <div className="p-2.5 rounded bg-emerald-50/70 border border-emerald-200/60 text-emerald-900">
-                      <span className="font-mono font-bold block mb-1 uppercase text-[10px] text-emerald-800">
-                        ✓ Healthy Read (Score 4–5):
-                      </span>
-                      {dim.healthyRead}
+                  <div className="grid md:grid-cols-2 gap-4 text-sm">
+                    <div className="p-4 rounded-lg bg-neutral-50 border border-foreground/10">
+                      <div className="text-xs font-medium text-emerald-700 uppercase tracking-wider mb-1.5">
+                        When it's working well
+                      </div>
+                      <p className="text-foreground/75 leading-relaxed">{dim.healthyRead}</p>
                     </div>
-                    <div className="p-2.5 rounded bg-red-50/70 border border-red-200/60 text-red-900">
-                      <span className="font-mono font-bold block mb-1 uppercase text-[10px] text-red-800">
-                        ✗ Impaired Read (Score 1–2):
-                      </span>
-                      {dim.impairedRead}
+                    <div className="p-4 rounded-lg bg-neutral-50 border border-foreground/10">
+                      <div className="text-xs font-medium text-foreground/55 uppercase tracking-wider mb-1.5">
+                        When it needs work
+                      </div>
+                      <p className="text-foreground/75 leading-relaxed">{dim.impairedRead}</p>
                     </div>
                   </div>
-                </Card>
+                </div>
               ))}
             </div>
           )}
         </div>
       </SectionLight>
 
-      {/* SECTION 4: CASE STUDY IN PRODUCTION (IF APPLICABLE) */}
+      {/* Optional Case Study */}
       {family.caseStudy && (
-        <SectionLight className="px-6 md:px-8 py-16 md:py-20 border-b border-foreground/10">
-          <div className="max-w-5xl mx-auto">
-            <Card className="p-8 md:p-10 border-2 border-foreground/20 bg-foreground text-white relative overflow-hidden">
-              <div className="relative z-10 max-w-3xl">
-                <span className="text-xs font-mono text-emerald-400 uppercase tracking-widest block mb-2">
-                  CASE STUDY IN PRODUCTION · {family.caseStudy.client}
-                </span>
-                <h3 className="text-2xl md:text-3xl font-light mb-3">
-                  {family.caseStudy.headline}
-                </h3>
-                <p className="text-sm md:text-base text-white/70 leading-relaxed mb-6">
-                  {family.caseStudy.description}
-                </p>
-                <Button asChild size="lg" className="bg-white !text-black hover:bg-white/90 gap-2">
-                  <Link to={`/case-studies/${family.caseStudy.slug}`}>
-                    Read Full Installation Case Study
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </Button>
-              </div>
-            </Card>
+        <SectionLight className="px-8 py-24">
+          <div className="max-w-4xl mx-auto">
+            <div className="p-8 md:p-10 rounded-xl border border-foreground/15 bg-white">
+              <p className="text-sm text-foreground/50 mb-2">
+                Real installation · {family.caseStudy.client}
+              </p>
+              <h3 className="text-2xl md:text-3xl font-light mb-3 tracking-tight">
+                {family.caseStudy.headline}
+              </h3>
+              <p className="text-base text-foreground/70 leading-relaxed mb-6">
+                {family.caseStudy.description}
+              </p>
+              <Button asChild variant="outline">
+                <Link to={`/case-studies/${family.caseStudy.slug}`} className="gap-2">
+                  Read Case Study
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </Button>
+            </div>
           </div>
         </SectionLight>
       )}
 
-      {/* SECTION 5: SINGLE FOCUSED CONVERSION CALLOUT (NO MALL DIRECTORY) */}
-      <section id="install-engines" className="px-6 md:px-8 py-20 md:py-24 bg-neutral-900 text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-mono text-ember mb-4 uppercase tracking-wider">
-            04 // INSTALLATION &amp; GOVERNANCE
-          </div>
-          <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-4">
-            Ready to eliminate drag in your {family.name} Engine?
+      {/* Clean Editorial CTA — Matches Compass, Labs & Engines */}
+      <SectionDark className="px-8 py-24" motif="schematic">
+        <div className="max-w-3xl mx-auto text-center relative z-10">
+          <h2 className="text-3xl md:text-4xl font-light text-white mb-6">
+            Not sure if <span className="font-medium">{family.name}</span> is your biggest bottleneck?
           </h2>
-          <p className="text-base text-white/70 leading-relaxed max-w-2xl mx-auto mb-8">
-            Every engine engagement begins with a 45-minute working diagnostic session. We inspect your operational systems, isolate where throughput is bounding performance, and calculate the exact return of an engineered fix.
+          <p className="text-lg text-white/70 mb-10">
+            Start with Audit by Lumina ($297). Twenty minutes, fifty plain-English questions, and a clear score showing where to focus first.
           </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
-            <Button asChild size="lg" className="bg-white !text-black hover:bg-white/90 gap-2 font-medium px-8 py-6 text-base">
-              <Link to="/strategy-session">
-                Reserve Strategy Session (No Fee)
-                <ArrowRight className="w-4 h-4" />
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button asChild size="lg" className="text-lg px-8 py-6 h-auto bg-white !text-black hover:bg-white/90">
+              <Link to="/field-guides/audit" className="gap-2">
+                Start Audit by Lumina ($297)
+                <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10 px-8 py-6 text-base">
-              <Link to="/engines">Explore All 8 Engine Families</Link>
+            <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6 h-auto border-white/30 text-white bg-transparent hover:bg-white/10">
+              <Link to="/engines">Explore all 8 engine families</Link>
             </Button>
-          </div>
-
-          {/* Clean pathway breakdown */}
-          <div className="p-6 rounded-xl bg-white/[0.04] border border-white/10 text-left max-w-3xl mx-auto">
-            <div className="text-xs font-mono text-white/50 uppercase mb-3">
-              How This Engine Gets Installed into Production:
-            </div>
-            <div className="grid md:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-lg bg-white/[0.03] border border-white/10">
-                <span className="text-emerald-400 font-mono font-semibold uppercase block mb-1">
-                  Lumina Compass · 4-Week Sprint
-                </span>
-                <p className="text-white/70 leading-relaxed mb-2">
-                  We engineer, deploy, and transfer complete team ownership of one production-grade engine.
-                </p>
-                <div className="font-mono text-white/90 font-medium">Starting at $35,000</div>
-              </div>
-
-              <div className="p-4 rounded-lg bg-white/[0.03] border border-white/10">
-                <span className="text-ember font-mono font-semibold uppercase block mb-1">
-                  Lumina Ignite · Fractional Architect
-                </span>
-                <p className="text-white/70 leading-relaxed mb-2">
-                  Monthly engine specifications, telemetry oversight, and executive governance.
-                </p>
-                <div className="font-mono text-white/90 font-medium">$3,500 – $25,000 / mo</div>
-              </div>
-            </div>
-
-            <div className="mt-4 pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-white/50">
-              <span>Prefer immediate automated evaluation without a call?</span>
-              <Link to="/audit" className="text-ember hover:underline font-mono">
-                Run 50-Question Engine Audit ($297) →
-              </Link>
-            </div>
           </div>
         </div>
-      </section>
+      </SectionDark>
 
-      {/* SECTION 6: CLEAN CAROUSEL NAVIGATION */}
-      <section className="px-6 md:px-8 py-8 bg-white border-t border-foreground/10">
+      {/* Previous / Next Family */}
+      <section className="px-8 py-10 bg-white border-t border-foreground/10">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-4">
           <Link
             to={`/engines/${prevFamily.slug}`}
-            className="flex items-center gap-2.5 text-xs font-mono text-foreground/70 hover:text-foreground transition-colors group"
+            className="flex items-center gap-3 text-sm text-foreground/70 hover:text-foreground transition-colors"
           >
-            <div className="w-8 h-8 rounded-full border border-foreground/15 flex items-center justify-center group-hover:border-foreground transition-colors">
-              <ArrowLeft className="w-3.5 h-3.5" />
-            </div>
-            <div>
-              <span className="text-[10px] text-foreground/40 block">PREVIOUS</span>
-              <span className="font-semibold">{prevFamily.name}</span>
-            </div>
+            <ArrowLeft className="w-4 h-4" />
+            <span>{prevFamily.name}</span>
           </Link>
 
           <Link
             to="/engines"
-            className="text-xs font-mono text-foreground/50 hover:text-foreground uppercase tracking-wider"
+            className="text-xs font-mono uppercase tracking-wider text-foreground/45 hover:text-foreground"
           >
             All 8 Families
           </Link>
 
           <Link
             to={`/engines/${nextFamily.slug}`}
-            className="flex items-center gap-2.5 text-xs font-mono text-foreground/70 hover:text-foreground transition-colors group text-right"
+            className="flex items-center gap-3 text-sm text-foreground/70 hover:text-foreground transition-colors"
           >
-            <div>
-              <span className="text-[10px] text-foreground/40 block">NEXT</span>
-              <span className="font-semibold">{nextFamily.name}</span>
-            </div>
-            <div className="w-8 h-8 rounded-full border border-foreground/15 flex items-center justify-center group-hover:border-foreground transition-colors">
-              <ArrowRight className="w-3.5 h-3.5" />
-            </div>
+            <span>{nextFamily.name}</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>
 
-      <Footer />
+      <Footer dark />
       <MobileStickyBar />
     </div>
   );

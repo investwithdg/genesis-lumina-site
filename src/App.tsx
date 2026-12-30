@@ -8,7 +8,8 @@ import ScrollToTop from "./components/ScrollToTop";
 import Approach from "./pages/Approach";
 import Engines from "./pages/Engines";
 import EngineFamilyDetail from "./pages/EngineFamilyDetail";
-import StrategySession from "./pages/StrategySession";
+import Dimensions from "./pages/Dimensions";
+import DimensionDetail from "./pages/DimensionDetail";
 import FieldGuides from "./pages/FieldGuides";
 import Labs from "./pages/Labs";
 import Compass from "./pages/Compass";
@@ -48,9 +49,10 @@ const App = () => (
           <Route path="/approach" element={<Approach />} />
           <Route path="/engines" element={<Engines />} />
           <Route path="/engines/:familySlug" element={<EngineFamilyDetail />} />
+          <Route path="/dimensions" element={<Dimensions />} />
+          <Route path="/dimensions/:dimensionSlug" element={<DimensionDetail />} />
 
           {/* Offer stack */}
-          <Route path="/strategy-session" element={<StrategySession />} />
           <Route path="/field-guides" element={<FieldGuides />} />
           <Route path="/labs" element={<Labs />} />
           <Route path="/compass" element={<Compass />} />
@@ -99,9 +101,10 @@ const App = () => (
           <Route path="/about" element={<About />} />
           <Route path="/faq" element={<FAQ />} />
 
-          {/* Legacy redirects */}
-          <Route path="/pear" element={<Navigate to="/strategy-session" replace />} />
-          <Route path="/diagnostic" element={<Navigate to="/strategy-session" replace />} />
+          {/* Retired Strategy Session & Legacy redirects -> Audit by Lumina entryway */}
+          <Route path="/strategy-session" element={<Navigate to="/field-guides/audit" replace />} />
+          <Route path="/pear" element={<Navigate to="/field-guides/audit" replace />} />
+          <Route path="/diagnostic" element={<Navigate to="/field-guides/audit" replace />} />
           <Route path="/waypoints/ai-literacy" element={<Navigate to="/engines" replace />} />
           <Route path="/waypoints/system-integration" element={<Navigate to="/engines" replace />} />
           <Route path="/waypoints/s3" element={<Navigate to="/s3" replace />} />

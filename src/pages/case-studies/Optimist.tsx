@@ -190,7 +190,7 @@ const Optimist = () => {
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6 h-auto border-white/30 text-white bg-transparent hover:bg-white/10">
-              <Link to="/strategy-session">Start with a Strategy Session</Link>
+              <Link to="/field-guides/audit">Start with Audit by Lumina ($297)</Link>
             </Button>
           </div>
           <NewsletterCTA dark compact />

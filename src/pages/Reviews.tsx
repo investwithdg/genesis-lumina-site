@@ -60,8 +60,8 @@ export default function Reviews() {
 
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Button asChild size="lg" className="bg-white text-foreground hover:bg-white/90 gap-2 font-medium">
-              <Link to="/strategy-session">
-                Reserve Strategy Session
+              <Link to="/field-guides/audit">
+                Start Audit by Lumina ($297)
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>
@@ -335,12 +335,12 @@ export default function Reviews() {
                   Ready to Diagnose Your Critical Bottleneck?
                 </h3>
                 <p className="text-xs text-white/70 mb-6 leading-relaxed">
-                  Reserve a 45-minute working session with Donovan Green. We isolate your primary constraint and engineer an immediate capacity roadmap.
+                  Complete Audit by Lumina ($297) in 20 minutes. Score all five dimensions, isolate your primary bottleneck, and get a clear roadmap.
                 </p>
               </div>
               <Button asChild className="gap-2 w-full text-xs font-mono bg-white text-foreground hover:bg-white/90">
-                <Link to="/strategy-session">
-                  Schedule Strategy Session
+                <Link to="/field-guides/audit">
+                  Start Audit by Lumina ($297)
                   <ArrowRight className="w-3.5 h-3.5 text-ember" />
                 </Link>
               </Button>

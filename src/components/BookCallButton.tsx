@@ -9,18 +9,17 @@ interface BookCallButtonProps {
 }
 
 /**
- * BookCallButton — routes to the Strategy Session qualification gate.
- * Ensures every prospect completes operational screening before accessing the calendar.
+ * Primary entryway CTA — routes directly to Audit by Lumina ($297).
  */
 const BookCallButton = ({
   variant = "default",
   size = "default",
   className = "",
-  children = "Book a Strategy Session",
+  children = "Start Audit by Lumina — $297",
 }: BookCallButtonProps) => {
   return (
     <Button asChild variant={variant} size={size} className={className}>
-      <Link to="/strategy-session#diagnostic-intake">
+      <Link to="/field-guides/audit">
         {children}
       </Link>
     </Button>
