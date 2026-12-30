@@ -22,6 +22,7 @@ import FAQ from "./pages/FAQ";
 import Analog from "./pages/guides/Analog";
 import Harvest from "./pages/guides/Harvest";
 import Audit from "./pages/guides/Audit";
+import FieldGuideAccess from "./pages/guides/FieldGuideAccess";
 import AuditAssessment from "./pages/AuditAssessment";
 import BenchmarkSurvey from "./pages/BenchmarkSurvey";
 import CaseStudies from "./pages/CaseStudies";
@@ -61,7 +62,10 @@ const App = () => (
 
           {/* Field guide detail pages */}
           <Route path="/field-guides/analog" element={<Analog />} />
+          <Route path="/field-guides/analog/access" element={<FieldGuideAccess guideSlug="analog" />} />
           <Route path="/field-guides/harvest" element={<Harvest />} />
+          <Route path="/field-guides/harvest/access" element={<FieldGuideAccess guideSlug="harvest" />} />
+          <Route path="/field-guides/:slug/access" element={<FieldGuideAccess />} />
           <Route path="/field-guides/audit" element={<Audit />} />
 
           {/* Audit Assessment Tool */}
