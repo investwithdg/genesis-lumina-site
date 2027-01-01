@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -108,27 +108,15 @@ const Locked = ({ message }: { message: string }) => {
 };
 
 const Results = ({ state, sessionId }: { state: Exclude<AuditState, { status: "not_submitted" }>; sessionId: string }) => {
-  const { scores, report, status, pdfReady } = state;
+  const { scores, report } = state;
   return (
     <Shell title={<>{scores.overall} out of 100 · <span className="font-medium">{scores.band.title}</span></>} intro={`Primary constraint: your ${scores.primaryConstraint} engine.`}>
-      {status === "generating" && (
-        <Card className="p-5 mb-8 flex gap-3 items-start" role="status">
-          <Loader2 className="w-5 h-5 animate-spin shrink-0 mt-0.5" />
-          <p>Your written report is being prepared. This usually takes a few minutes. You can leave this page: we will email you the link.</p>
-        </Card>
-      )}
-      {status === "held" && (
-        <Card className="p-5 mb-8" role="status">
-          <p>Your scores are ready. Your written report needs a review on our side before we send it. You will get it by email, or write to {SUPPORT_EMAIL}.</p>
-        </Card>
-      )}
-      {status === "ready" && pdfReady && (
-        <Button asChild size="lg" className="mb-8">
-          <a href={auditPdfUrl(sessionId)}>
-            <Download className="w-4 h-4 mr-2" /> Download your full report (PDF)
-          </a>
-        </Button>
-      )}
+      <Button asChild size="lg" className="mb-3">
+        <a href={auditPdfUrl(sessionId)}>
+          <Download className="w-4 h-4 mr-2" /> Download your full report (PDF)
+        </a>
+      </Button>
+      <p className="text-sm text-foreground/60 mb-8">Your purchase email link brings you back here anytime.</p>
 
       <h2 className="text-2xl font-light mb-4">Your <span className="font-medium">scores</span></h2>
       <div className="overflow-x-auto mb-10">
@@ -159,8 +147,7 @@ const Results = ({ state, sessionId }: { state: Exclude<AuditState, { status: "n
         </table>
       </div>
 
-      {report && (
-        <div className="space-y-8">
+      <div className="space-y-8">
           <section>
             <h2 className="text-2xl font-medium mb-3">{report.diagnosis.headline}</h2>
             {report.diagnosis.paragraphs.map((p) => <p key={p} className="text-foreground/80 leading-relaxed mb-3">{p}</p>)}
@@ -186,8 +173,7 @@ const Results = ({ state, sessionId }: { state: Exclude<AuditState, { status: "n
               </Card>
             ))}
           </section>
-        </div>
-      )}
+      </div>
     </Shell>
   );
 };
@@ -203,7 +189,6 @@ const AuditAssessment = () => {
   const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [draft, setDraft] = useState<Draft>(() => (sessionId ? loadDraft(sessionId) : EMPTY));
-  const polls = useRef(0);
 
   const load = useCallback(async () => {
     if (!sessionId) return setLocked("Your Audit opens from the personal link in your purchase email.");
@@ -232,22 +217,6 @@ const AuditAssessment = () => {
     localStorage.removeItem("gl_audit_progress_v2");
     load();
   }, [load]);
-
-  // Keep checking while the report or its PDF is still being made.
-  useEffect(() => {
-    if (!state || state.status === "not_submitted") return;
-    const waiting = state.status === "generating" || (state.status === "ready" && !state.pdfReady);
-    if (!waiting || polls.current >= 120) return;
-    const timer = window.setTimeout(async () => {
-      polls.current += 1;
-      try {
-        setState(await fetchAudit(sessionId));
-      } catch {
-        setState({ ...state }); // try again on the next tick
-      }
-    }, 5000);
-    return () => window.clearTimeout(timer);
-  }, [state, sessionId]);
 
   const update = (next: Draft) => {
     setDraft(next);
@@ -293,10 +262,10 @@ const AuditAssessment = () => {
     return (
       <Shell title={<>Find what is <span className="font-medium">holding you back</span></>} intro={`${TOTAL} questions, about 20 minutes. Your progress is saved on this device.`}>
         <p className="text-foreground/80 leading-relaxed mb-4">
-          First, {PROFILE_QUESTIONS.length} questions about your business, then {SCORED_QUESTIONS.length} about how it runs today. Answer for how things are, not how you would like them to be. You see your scores as soon as you finish, and your written report follows by email.
+          First, {PROFILE_QUESTIONS.length} questions about your business, then {SCORED_QUESTIONS.length} about how it runs today. Answer for how things are, not how you would like them to be. You get your scores and full report as soon as you finish.
         </p>
         <p className="text-sm text-foreground/60 mb-8">
-          Your answers are stored and processed by AI to write your report. Do not include passwords, client names or other sensitive details. One Audit is one report, so check your answers before you send them.
+          Your answers are stored to build your report. Do not include passwords, client names or other sensitive details. One Audit is one report, so check your answers before you send them.
         </p>
         <Button size="lg" onClick={() => update({ ...draft, step: 0 })}>Start <ArrowRight className="w-4 h-4 ml-2" /></Button>
       </Shell>

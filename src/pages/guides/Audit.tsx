@@ -37,12 +37,12 @@ const Audit = () => {
             </p>
 
             <p className="text-base text-white/65 max-w-2xl mb-8 leading-relaxed">
-              Every Genesis Lumina engagement starts here. Answer 50 clear questions in 20 minutes and see your scores across eight engines and five dimensions the moment you finish. A written report on your business follows by email, showing which part is holding back the rest and what to fix first.
+              Every Genesis Lumina engagement starts here. Answer 50 clear questions in 20 minutes and see your scores across eight engines and five dimensions the moment you finish. Your full report is ready to download right away, showing which part is holding back the rest and what to fix first.
             </p>
 
             <div className="flex items-center gap-4 mb-8">
               <p className="text-4xl font-medium text-white">$297</p>
-              <span className="text-xs uppercase tracking-widest text-emerald-300 font-mono">Instant Scores · Written Report by Email</span>
+              <span className="text-xs uppercase tracking-widest text-emerald-300 font-mono">Instant Scores · Instant Report</span>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-6">
@@ -93,7 +93,7 @@ const Audit = () => {
               {
                 icon: FileText,
                 title: "Designed PDF Report",
-                desc: "A written diagnosis, all eight engines and a 90-day plan, built from your answers with AI and emailed to you."
+                desc: "A diagnosis, all eight engines and a 90-day plan, built from your answers and ready to download."
               },
               {
                 icon: Shield,

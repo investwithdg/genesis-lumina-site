@@ -39,7 +39,7 @@ export interface AuditReport {
 
 export type AuditState =
   | { status: "not_submitted" }
-  | { status: "generating" | "held" | "ready"; scores: AuditScores; report: AuditReport | null; pdfReady: boolean };
+  | { status: "ready"; scores: AuditScores; report: AuditReport };
 
 export class AuditError extends Error {
   constructor(message: string, readonly httpStatus: number) {
